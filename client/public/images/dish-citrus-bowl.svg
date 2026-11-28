@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" fill="none">
+  <defs>
+    <radialGradient id="porcelainBg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#F6F0E7"/>
+      <stop offset="65%" stop-color="#E7DEC8"/>
+      <stop offset="100%" stop-color="#CFC3AB"/>
+    </radialGradient>
+    <radialGradient id="plateRim" cx="50%" cy="50%" r="50%">
+      <stop offset="72%" stop-color="#F1EBDD"/>
+      <stop offset="92%" stop-color="#DCD1BA"/>
+      <stop offset="100%" stop-color="#B9AC93"/>
+    </radialGradient>
+    <radialGradient id="bloodOrange" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="55%" stop-color="#C92A2A"/>
+      <stop offset="100%" stop-color="#5C1120"/>
+    </radialGradient>
+    <radialGradient id="grapefruit" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFB38A"/>
+      <stop offset="70%" stop-color="#E8594F"/>
+      <stop offset="100%" stop-color="#8A2431"/>
+    </radialGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="8" dy="18" stdDeviation="20" flood-color="#211421" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <rect width="900" height="720" fill="url(#porcelainBg)"/>
+  <line x1="0" y1="540" x2="900" y2="540" stroke="#251727" stroke-opacity="0.1" stroke-width="1"/>
+  <circle cx="450" cy="365" r="245" fill="url(#plateRim)" filter="url(#softShadow)"/>
+  <circle cx="450" cy="365" r="210" fill="#F8F3E8" stroke="#D7CCB6" stroke-width="1.5"/>
+  <!-- Radicchio & Bitter Greens -->
+  <path d="M310 340 C275 260 365 205 435 255 C415 310 365 365 310 340 Z" fill="#521C3A" opacity="0.92"/>
+  <path d="M475 235 C555 205 620 285 570 355 C515 340 465 290 475 235 Z" fill="#6E244C" opacity="0.88"/>
+  <path d="M295 405 C325 480 420 510 475 455 C425 405 355 385 295 405 Z" fill="#3A4A28" opacity="0.9"/>
+  <path d="M495 390 C575 375 615 445 550 500 C495 480 470 435 495 390 Z" fill="#4C5E31" opacity="0.9"/>
+  <!-- Blood Orange Wheels -->
+  <circle cx="385" cy="330" r="64" fill="url(#bloodOrange)"/>
+  <circle cx="385" cy="330" r="56" stroke="#F6F0E7" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="14 6"/>
+  <circle cx="515" cy="340" r="54" fill="url(#grapefruit)"/>
+  <circle cx="515" cy="340" r="46" stroke="#F6F0E7" stroke-opacity="0.6" stroke-width="2" stroke-dasharray="12 5"/>
+  <circle cx="435" cy="425" r="58" fill="url(#bloodOrange)"/>
+  <circle cx="435" cy="425" r="50" stroke="#F6F0E7" stroke-opacity="0.65" stroke-width="2" stroke-dasharray="13 5"/>
+  <!-- Fennel & Chartreuse Herb Oil Droplets -->
+  <path d="M345 390 Q450 320 545 385" stroke="#F1EBDD" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+  <circle cx="325" cy="295" r="7" fill="#D6FF52" opacity="0.9"/>
+  <circle cx="570" cy="415" r="9" fill="#D6FF52" opacity="0.85"/>
+  <circle cx="475" cy="275" r="5" fill="#D6FF52" opacity="0.9"/>
+  <circle cx="365" cy="475" r="6" fill="#D6FF52" opacity="0.8"/>
+  <!-- Toasted Pepitas -->
+  <ellipse cx="420" cy="310" rx="8" ry="4" transform="rotate(-25 420 310)" fill="#8E9E47"/>
+  <ellipse cx="485" cy="395" rx="9" ry="4.5" transform="rotate(35 485 395)" fill="#7E8E3A"/>
+  <ellipse cx="395" cy="385" rx="7" ry="3.5" transform="rotate(15 395 385)" fill="#8E9E47"/>
+  <ellipse cx="465" cy="355" rx="8" ry="4" transform="rotate(-40 465 355)" fill="#6C7C2E"/>
+</svg>

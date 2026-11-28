@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" fill="none">
+  <defs>
+    <radialGradient id="barPlum" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#3B233B"/>
+      <stop offset="60%" stop-color="#211421"/>
+      <stop offset="100%" stop-color="#120A12"/>
+    </radialGradient>
+    <linearGradient id="goldenElixir" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE680"/>
+      <stop offset="50%" stop-color="#E8A938"/>
+      <stop offset="100%" stop-color="#B85D19"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#D6FF52" stop-opacity="0.18"/>
+      <stop offset="55%" stop-color="#E8A938" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#211421" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="720" fill="url(#barPlum)"/>
+  <circle cx="450" cy="310" r="290" fill="url(#amberGlow)"/>
+  <!-- Table horizon -->
+  <rect x="0" y="548" width="900" height="172" fill="#170D17"/>
+  <line x1="0" y1="548" x2="900" y2="548" stroke="#F6F0E7" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- Coupe Stem & Base -->
+  <ellipse cx="450" cy="564" rx="92" ry="15" fill="#2B1B2B" stroke="#F6F0E7" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="444" y="388" width="12" height="174" rx="4" fill="#F6F0E7" fill-opacity="0.25" stroke="#F6F0E7" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Coupe Bowl & Golden Liquid -->
+  <path d="M278 242 C278 355 352 396 450 396 C548 396 622 355 622 242 Z" fill="#F6F0E7" fill-opacity="0.07" stroke="#F6F0E7" stroke-opacity="0.45" stroke-width="2"/>
+  <path d="M292 266 C298 350 364 386 450 386 C536 386 602 350 608 266 Z" fill="url(#goldenElixir)" opacity="0.92"/>
+  <ellipse cx="450" cy="266" rx="158" ry="20" fill="#FFE89E" fill-opacity="0.45"/>
+  <ellipse cx="450" cy="242" rx="172" ry="22" stroke="#F6F0E7" stroke-opacity="0.55" stroke-width="1.5"/>
+  <!-- Dehydrated Citrus Wheel & Mint -->
+  <circle cx="535" cy="252" r="46" fill="#D96B27" fill-opacity="0.9" stroke="#FFD699" stroke-width="2"/>
+  <circle cx="535" cy="252" r="34" stroke="#FFEBC2" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="9 6"/>
+  <path d="M350 250 C332 206 376 182 396 225 C382 242 364 252 350 250 Z" fill="#639A52"/>
+  <path d="M385 246 C382 198 424 190 426 232 C412 245 398 250 385 246 Z" fill="#7AB864"/>
+  <!-- Effervescence Bubbles -->
+  <circle cx="405" cy="312" r="3.5" fill="#FFF7D6" opacity="0.8"/>
+  <circle cx="432" cy="292" r="2.5" fill="#FFF7D6" opacity="0.75"/>
+  <circle cx="478" cy="326" r="4" fill="#FFF7D6" opacity="0.7"/>
+  <circle cx="495" cy="288" r="2.5" fill="#FFF7D6" opacity="0.85"/>
+  <circle cx="445" cy="348" r="3" fill="#FFF7D6" opacity="0.7"/>
+</svg>

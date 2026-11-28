@@ -1,0 +1,14 @@
+{
+  "name": "urban-spoon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "URBAN SPOON — Culinary Experiences (MERN Stack)",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "seed": "node server/scripts/seed.js",
+    "build": "npm --prefix client run build",
+    "start": "node server/server.js"
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" fill="none">
+  <defs>
+    <linearGradient id="roomWall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1B2E"/>
+      <stop offset="60%" stop-color="#211421"/>
+      <stop offset="100%" stop-color="#140B14"/>
+    </linearGradient>
+    <radialGradient id="candleHalo" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#FFE09E" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#D6FF52" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#211421" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1100" height="760" fill="url(#roomWall)"/>
+  <!-- Architectural Archway -->
+  <path d="M180 760 V290 C180 120 350 70 550 70 C750 70 920 120 920 290 V760" stroke="#F6F0E7" stroke-opacity="0.14" stroke-width="1.5"/>
+  <path d="M250 760 V310 C250 175 385 130 550 130 C715 130 850 175 850 310 V760" fill="#180E18" stroke="#B8A3C9" stroke-opacity="0.18" stroke-width="1"/>
+  <!-- Ambient Candle Halos -->
+  <circle cx="385" cy="370" r="160" fill="url(#candleHalo)"/>
+  <circle cx="550" cy="360" r="190" fill="url(#candleHalo)"/>
+  <circle cx="715" cy="370" r="160" fill="url(#candleHalo)"/>
+  <!-- Long Walnut Dining Table -->
+  <polygon points="150,760 280,480 820,480 950,760" fill="#2A1922" stroke="#F6F0E7" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="280" y1="480" x2="820" y2="480" stroke="#B8A3C9" stroke-opacity="0.35" stroke-width="1"/>
+  <!-- Porcelain Place Settings -->
+  <ellipse cx="360" cy="590" rx="58" ry="22" fill="#F1EBDD"/>
+  <ellipse cx="550" cy="590" rx="62" ry="24" fill="#F1EBDD"/>
+  <ellipse cx="740" cy="590" rx="58" ry="22" fill="#F1EBDD"/>
+  <ellipse cx="420" cy="520" rx="44" ry="15" fill="#E3DAC8"/>
+  <ellipse cx="680" cy="520" rx="44" ry="15" fill="#E3DAC8"/>
+  <!-- Taper Candles -->
+  <rect x="380" y="385" width="10" height="95" rx="2" fill="#F6F0E7"/>
+  <ellipse cx="385" cy="376" rx="5" ry="11" fill="#FFD36B"/>
+  <rect x="545" y="370" width="10" height="110" rx="2" fill="#F6F0E7"/>
+  <ellipse cx="550" cy="360" rx="6" ry="13" fill="#FFD36B"/>
+  <rect x="710" y="385" width="10" height="95" rx="2" fill="#F6F0E7"/>
+  <ellipse cx="715" cy="376" rx="5" ry="11" fill="#FFD36B"/>
+  <!-- Subtle Chartreuse Menu Accent -->
+  <rect x="528" y="576" width="44" height="24" rx="2" fill="#D6FF52" opacity="0.9"/>
+</svg>
