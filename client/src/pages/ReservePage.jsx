@@ -9,6 +9,8 @@ import {
   ArrowRight,
   ArrowLeft,
   Sparkles,
+  Minus,
+  Plus,
 } from 'lucide-react';
 import { reservationApi, getApiErrorMessage } from '../services/api';
 import { useToast } from '../context/ToastContext';
@@ -61,6 +63,7 @@ export default function ReservePage() {
     specialRequests: '',
   });
 
+  const [guestInput, setGuestInput] = useState('2');
   const [availability, setAvailability] = useState(null);
   const [checkingAvail, setCheckingAvail] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -96,11 +99,36 @@ export default function ReservePage() {
     setForm((prev) => ({ ...prev, [field]: value }));
   };
 
+  const setGuests = (val) => {
+    const clamped = Math.min(30, Math.max(1, Number(val) || 1));
+    setGuestInput(String(clamped));
+    updateField('guestCount', clamped);
+  };
+
+  const handleGuestTextChange = (e) => {
+    const raw = e.target.value.replace(/\D/g, '');
+    setGuestInput(raw);
+    if (raw !== '') {
+      const parsed = Math.min(30, Math.max(1, Number(raw)));
+      updateField('guestCount', parsed);
+    }
+  };
+
+  const handleGuestBlur = () => {
+    if (!guestInput || Number(guestInput) < 1) {
+      setGuests(1);
+    } else {
+      setGuests(Number(guestInput));
+    }
+  };
+
   const validateCurrentStep = () => {
     if (step === 1) {
       if (!form.reservationDate) return 'Please choose your dining date.';
       if (form.reservationDate < todayIso()) return 'Please select today or a future date.';
-      if (form.guestCount < 1 || form.guestCount > 30) return 'Party size must be between 1 and 30 guests.';
+      if (!guestInput || form.guestCount < 1 || form.guestCount > 30) {
+        return 'Party size must be between 1 and 30 guests.';
+      }
       if (availability?.reasons?.some((r) => r.toLowerCase().includes('closed'))) {
         return availability.reasons[0];
       }
@@ -160,23 +188,23 @@ export default function ReservePage() {
   };
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="us-surface pt-28 pb-24">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         {/* Header */}
-        <div className="border-b border-[#F6F0E7]/14 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+        <div className="us-border border-b pb-8">
+          <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
             Smart Table Inquiry
           </p>
-          <h1 className="mt-3 font-display text-4xl font-bold uppercase tracking-[-0.03em] sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl font-bold uppercase tracking-[-0.03em] sm:text-6xl">
             RESERVE YOUR EXPERIENCE
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[#B8A3C9]">
+          <p className="us-text-muted mt-3 max-w-2xl text-sm sm:text-base">
             Submit your table request in six quick steps. Every inquiry immediately receives a unique Reference ID for live tracking and updates.
           </p>
         </div>
 
         {/* Step Progress Rail */}
-        <div className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-6">
+        <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
           {STEPS.map((s) => {
             const done = step > s.num;
             const current = step === s.num;
@@ -188,28 +216,28 @@ export default function ReservePage() {
                   if (s.num < step) setStep(s.num);
                 }}
                 disabled={s.num > step}
-                className={`border px-3 py-3 text-left transition-colors ${
+                className={`border px-3.5 py-3 text-left transition-all ${
                   current
-                    ? 'border-[#D6FF52] bg-[#D6FF52]/10 text-[#F6F0E7]'
+                    ? 'border-[#211421] bg-[#211421] text-[#F6F0E7] shadow-sm'
                     : done
-                      ? 'border-[#F6F0E7]/30 bg-[#2A1A2B]/60 text-[#D6FF52]'
-                      : 'border-[#F6F0E7]/10 text-[#95879A] opacity-70'
+                      ? 'border-[#211421]/30 bg-[#D6FF52]/40 text-[#211421]'
+                      : 'us-card us-border opacity-60'
                 }`}
               >
                 <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.18em]">
-                  <span>0{s.num}</span>
-                  {done && <Check className="h-3 w-3 text-[#D6FF52]" />}
+                  <span className={current ? 'text-[#D6FF52]' : ''}>0{s.num}</span>
+                  {done && <Check className="h-3.5 w-3.5 text-[#211421]" />}
                 </div>
-                <p className="mt-1 truncate text-xs font-medium">{s.label}</p>
+                <p className="mt-1 truncate text-xs font-semibold">{s.label}</p>
               </button>
             );
           })}
         </div>
 
         {/* Form Container */}
-        <div className="mt-8 border border-[#F6F0E7]/16 bg-[#2A1A2B]/40 p-6 sm:p-10">
+        <div className="us-card us-border mt-8 border p-6 shadow-sm sm:p-10">
           {stepError && (
-            <div className="mb-6 flex items-start gap-3 border border-[#FF7A8A] bg-[#2E131D]/80 px-4 py-3 text-sm text-[#FF9AA6]">
+            <div className="mb-6 flex items-start gap-3 border border-[#B4233B] bg-[#B4233B]/10 px-4 py-3 text-sm text-[#B4233B]">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{stepError}</span>
             </div>
@@ -222,15 +250,18 @@ export default function ReservePage() {
                 <h2 className="font-display text-2xl font-semibold">
                   Step 1 — Choose Date & Party Size
                 </h2>
-                <p className="mt-1 text-sm text-[#B8A3C9]">
-                  Select when you would like to dine and how many seats we should prepare.
+                <p className="us-text-muted mt-1 text-sm">
+                  Select your dining date and enter or tap the number of guests (1–30).
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                 <div>
-                  <label htmlFor="res-date" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F1EBDD]">
-                    <Calendar className="h-4 w-4 text-[#D6FF52]" />
+                  <label
+                    htmlFor="res-date"
+                    className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]"
+                  >
+                    <Calendar className="h-4 w-4" />
                     Dining Date
                   </label>
                   <input
@@ -239,54 +270,88 @@ export default function ReservePage() {
                     min={todayIso()}
                     value={form.reservationDate}
                     onChange={(e) => updateField('reservationDate', e.target.value)}
-                    className="mt-3 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-3 h-14 w-full border px-4 text-sm font-medium focus:border-[#211421] focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="res-guests" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#F1EBDD]">
-                    <Users className="h-4 w-4 text-[#D6FF52]" />
+                  <label
+                    htmlFor="res-guests"
+                    className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]"
+                  >
+                    <Users className="h-4 w-4" />
                     Number of Guests
                   </label>
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {[1, 2, 3, 4, 5, 6, 8, 10].map((num) => (
+
+                  {/* Unified Stepper + Direct Number Entry */}
+                  <div className="us-input us-border mt-3 flex h-14 items-center border">
+                    <button
+                      type="button"
+                      onClick={() => setGuests(form.guestCount - 1)}
+                      aria-label="Decrease guests"
+                      className="flex h-full w-14 items-center justify-center border-r border-current/15 transition-colors hover:bg-[#D6FF52] hover:text-[#211421]"
+                    >
+                      <Minus className="h-4 w-4" />
+                    </button>
+
+                    <div className="flex flex-1 items-center justify-center gap-2 px-3">
+                      <input
+                        id="res-guests"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={2}
+                        value={guestInput}
+                        onChange={handleGuestTextChange}
+                        onBlur={handleGuestBlur}
+                        aria-label="Enter number of guests"
+                        className="w-14 bg-transparent text-center font-display text-2xl font-bold focus:outline-none"
+                      />
+                      <span className="us-text-muted text-xs uppercase tracking-[0.16em]">
+                        {form.guestCount === 1 ? 'Guest' : 'Guests'}
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setGuests(form.guestCount + 1)}
+                      aria-label="Increase guests"
+                      className="flex h-full w-14 items-center justify-center border-l border-current/15 transition-colors hover:bg-[#D6FF52] hover:text-[#211421]"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
+
+                  {/* Quick Party Presets */}
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <span className="us-text-muted text-[11px] uppercase tracking-[0.14em]">
+                      Quick select:
+                    </span>
+                    {[2, 4, 6, 8, 10].map((num) => (
                       <button
                         key={num}
                         type="button"
-                        onClick={() => updateField('guestCount', num)}
-                        className={`h-11 min-w-[48px] px-3 text-sm font-semibold transition-colors ${
+                        onClick={() => setGuests(num)}
+                        className={`px-3 py-1 text-xs font-semibold transition-colors ${
                           form.guestCount === num
-                            ? 'bg-[#D6FF52] text-[#211421]'
-                            : 'border border-[#F6F0E7]/20 bg-[#211421] text-[#F6F0E7] hover:border-[#D6FF52]'
+                            ? 'bg-[#D6FF52] text-[#211421] ring-1 ring-[#211421]/30'
+                            : 'us-muted-box border hover:border-[#211421]'
                         }`}
                       >
                         {num}
                       </button>
                     ))}
-                    <input
-                      id="res-guests"
-                      type="number"
-                      min={1}
-                      max={30}
-                      value={form.guestCount}
-                      onChange={(e) => updateField('guestCount', Number(e.target.value) || 1)}
-                      aria-label="Custom guest count"
-                      className="h-11 w-20 border border-[#F6F0E7]/20 bg-[#211421] px-3 text-center text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
-                    />
                   </div>
                 </div>
               </div>
 
               {/* Smart date availability alert & suggestions */}
               {!checkingAvail && availability && availability.hasConflict && (
-                <div className="border-l-2 border-[#D6FF52] bg-[#211421] p-4 text-sm">
-                  <p className="font-semibold text-[#D6FF52]">Schedule Note</p>
-                  <p className="mt-1 text-[#B8A3C9]">
-                    {availability.reasons.join(' ')}
-                  </p>
+                <div className="us-muted-box border-l-4 border-[#211421] p-4 text-sm">
+                  <p className="font-semibold">Schedule Note</p>
+                  <p className="us-text-muted mt-1">{availability.reasons.join(' ')}</p>
                   {availability.suggestedDates?.length > 0 && (
                     <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <span className="text-xs uppercase tracking-[0.14em] text-[#95879A]">
+                      <span className="us-text-muted text-xs uppercase tracking-[0.14em]">
                         Open nearby dates:
                       </span>
                       {availability.suggestedDates.map((d) => (
@@ -294,7 +359,7 @@ export default function ReservePage() {
                           key={d}
                           type="button"
                           onClick={() => updateField('reservationDate', d)}
-                          className="border border-[#D6FF52]/50 px-2.5 py-1 text-xs text-[#D6FF52] hover:bg-[#D6FF52] hover:text-[#211421]"
+                          className="bg-[#211421] px-2.5 py-1 text-xs font-semibold text-[#D6FF52]"
                         >
                           {d}
                         </button>
@@ -313,13 +378,14 @@ export default function ReservePage() {
                 <h2 className="font-display text-2xl font-semibold">
                   Step 2 — Choose Preferred Time
                 </h2>
-                <p className="mt-1 text-sm text-[#B8A3C9]">
-                  Showing dinner seatings for {form.guestCount} {form.guestCount === 1 ? 'guest' : 'guests'} on {form.reservationDate}.
+                <p className="us-text-muted mt-1 text-sm">
+                  Showing dinner seatings for {form.guestCount}{' '}
+                  {form.guestCount === 1 ? 'guest' : 'guests'} on {form.reservationDate}.
                 </p>
               </div>
 
               {checkingAvail ? (
-                <p className="text-sm text-[#B8A3C9]">Checking dining room capacity...</p>
+                <p className="us-text-muted text-sm">Checking dining room capacity...</p>
               ) : (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                   {(availability?.slotBreakdown || []).map((slot) => {
@@ -329,12 +395,12 @@ export default function ReservePage() {
                         key={slot.time}
                         type="button"
                         onClick={() => updateField('preferredTime', slot.time)}
-                        className={`flex flex-col items-start border p-4 text-left transition-colors ${
+                        className={`flex flex-col items-start border p-4 text-left transition-all ${
                           selected
-                            ? 'border-[#D6FF52] bg-[#D6FF52] text-[#211421]'
+                            ? 'border-[#211421] bg-[#211421] text-[#D6FF52] shadow-sm'
                             : slot.available
-                              ? 'border-[#F6F0E7]/20 bg-[#211421] text-[#F6F0E7] hover:border-[#D6FF52]'
-                              : 'border-[#F6F0E7]/10 bg-[#180E18] text-[#95879A]'
+                              ? 'us-input us-border hover:border-[#211421]'
+                              : 'us-muted-box opacity-65'
                         }`}
                       >
                         <div className="flex w-full items-center justify-between">
@@ -355,8 +421,8 @@ export default function ReservePage() {
               {form.preferredTime &&
                 availability?.suggestedTimes?.length > 0 &&
                 !availability?.slotBreakdown?.find((s) => s.time === form.preferredTime)?.available && (
-                  <div className="border-l-2 border-[#B8A3C9] bg-[#211421] p-4 text-sm">
-                    <p className="text-[#F1EBDD]">
+                  <div className="us-muted-box border-l-4 border-[#211421] p-4 text-sm">
+                    <p>
                       {form.preferredTime} is near capacity for {form.guestCount} guests. You can still submit your request for host review, or try a wide-open seating:
                     </p>
                     <div className="mt-3 flex flex-wrap gap-2">
@@ -365,7 +431,7 @@ export default function ReservePage() {
                           key={t}
                           type="button"
                           onClick={() => updateField('preferredTime', t)}
-                          className="border border-[#D6FF52] px-3 py-1 text-xs font-semibold text-[#D6FF52]"
+                          className="bg-[#211421] px-3 py-1 text-xs font-semibold text-[#D6FF52]"
                         >
                           Switch to {t}
                         </button>
@@ -383,7 +449,7 @@ export default function ReservePage() {
                 <h2 className="font-display text-2xl font-semibold">
                   Step 3 — Your Contact Information
                 </h2>
-                <p className="mt-1 text-sm text-[#B8A3C9]">
+                <p className="us-text-muted mt-1 text-sm">
                   Used to send your Reference ID and verify your identity on the Inquiry Tracker.
                 </p>
               </div>
@@ -399,8 +465,8 @@ export default function ReservePage() {
                     required
                     value={form.customerName}
                     onChange={(e) => updateField('customerName', e.target.value)}
-                    placeholder="e.g. Nadia Sterling"
-                    className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    placeholder="e.g. Nadia Kulkarni"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   />
                 </div>
 
@@ -415,7 +481,7 @@ export default function ReservePage() {
                     value={form.email}
                     onChange={(e) => updateField('email', e.target.value)}
                     placeholder="you@domain.com"
-                    className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   />
                 </div>
 
@@ -430,7 +496,7 @@ export default function ReservePage() {
                     value={form.phone}
                     onChange={(e) => updateField('phone', e.target.value)}
                     placeholder="+91 98450 12345"
-                    className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   />
                 </div>
               </div>
@@ -444,7 +510,7 @@ export default function ReservePage() {
                 <h2 className="font-display text-2xl font-semibold">
                   Step 4 — Seating, Occasion & Dietary Notes
                 </h2>
-                <p className="mt-1 text-sm text-[#B8A3C9]">
+                <p className="us-text-muted mt-1 text-sm">
                   Help our kitchen and dining room set the tone for your table.
                 </p>
               </div>
@@ -459,10 +525,10 @@ export default function ReservePage() {
                       key={opt}
                       type="button"
                       onClick={() => updateField('seatingPreference', opt)}
-                      className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] ${
+                      className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                         form.seatingPreference === opt
-                          ? 'bg-[#D6FF52] text-[#211421]'
-                          : 'border border-[#F6F0E7]/20 bg-[#211421] text-[#F6F0E7]'
+                          ? 'bg-[#211421] text-[#D6FF52]'
+                          : 'us-input us-border border hover:border-[#211421]'
                       }`}
                     >
                       {opt}
@@ -480,7 +546,7 @@ export default function ReservePage() {
                     id="occ-select"
                     value={form.occasion}
                     onChange={(e) => updateField('occasion', e.target.value)}
-                    className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   >
                     {OCCASION_OPTIONS.map((occ) => (
                       <option key={occ} value={occ}>
@@ -500,14 +566,17 @@ export default function ReservePage() {
                     value={form.dietaryRequirements}
                     onChange={(e) => updateField('dietaryRequirements', e.target.value)}
                     placeholder="e.g. 1 Vegan, severe nut allergy"
-                    className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   />
                 </div>
               </div>
 
               {['Birthday', 'Anniversary', 'Celebration', 'Surprise'].includes(form.occasion) && (
                 <div>
-                  <label htmlFor="celeb-notes" className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#D6FF52]">
+                  <label
+                    htmlFor="celeb-notes"
+                    className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]"
+                  >
                     <Sparkles className="h-3.5 w-3.5" />
                     Celebration Preferences (Optional)
                   </label>
@@ -517,7 +586,7 @@ export default function ReservePage() {
                     value={form.celebrationDetails}
                     onChange={(e) => updateField('celebrationDetails', e.target.value)}
                     placeholder="e.g. Dessert candle note, champagne toast on arrival, surprise timing"
-                    className="mt-2 w-full border border-[#D6FF52]/40 bg-[#211421] px-4 py-3.5 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                    className="us-input mt-2 w-full border px-4 py-3.5 text-sm focus:border-[#211421] focus:outline-none"
                   />
                 </div>
               )}
@@ -532,7 +601,7 @@ export default function ReservePage() {
                   value={form.specialRequests}
                   onChange={(e) => updateField('specialRequests', e.target.value)}
                   placeholder="Stroller access, quiet corner, wine pairing interest..."
-                  className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                  className="us-input mt-2 w-full border px-4 py-3 text-sm focus:border-[#211421] focus:outline-none"
                 />
               </div>
             </div>
@@ -545,12 +614,12 @@ export default function ReservePage() {
                 <h2 className="font-display text-2xl font-semibold">
                   Step 5 — Review Your Inquiry
                 </h2>
-                <p className="mt-1 text-sm text-[#B8A3C9]">
+                <p className="us-text-muted mt-1 text-sm">
                   Confirm everything looks right before sending to our host desk.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 border-y border-[#F6F0E7]/15 py-6 sm:grid-cols-2">
+              <div className="us-border grid grid-cols-1 gap-4 border-y py-6 sm:grid-cols-2">
                 {[
                   ['Date', form.reservationDate, 1],
                   ['Preferred Time', form.preferredTime, 2],
@@ -561,15 +630,15 @@ export default function ReservePage() {
                   ['Seating', form.seatingPreference, 4],
                   ['Occasion', form.occasion, 4],
                 ].map(([label, val, jumpStep]) => (
-                  <div key={label} className="flex items-start justify-between border border-[#F6F0E7]/10 bg-[#211421] p-4">
+                  <div key={label} className="us-muted-box flex items-start justify-between border p-4">
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">{label}</p>
-                      <p className="mt-1 font-display text-base font-medium text-[#F6F0E7]">{val}</p>
+                      <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">{label}</p>
+                      <p className="mt-1 font-display text-base font-medium">{val}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => setStep(jumpStep)}
-                      className="text-[11px] uppercase tracking-[0.14em] text-[#D6FF52] hover:underline"
+                      className="text-[11px] font-bold uppercase tracking-[0.14em] underline"
                     >
                       Edit
                     </button>
@@ -578,15 +647,15 @@ export default function ReservePage() {
               </div>
 
               {(form.dietaryRequirements || form.specialRequests || form.celebrationDetails) && (
-                <div className="space-y-2 bg-[#211421] p-4 text-sm text-[#B8A3C9]">
+                <div className="us-muted-box space-y-2 border p-4 text-sm">
                   {form.dietaryRequirements && (
-                    <p><strong className="text-[#F6F0E7]">Dietary:</strong> {form.dietaryRequirements}</p>
+                    <p><strong>Dietary:</strong> {form.dietaryRequirements}</p>
                   )}
                   {form.celebrationDetails && (
-                    <p><strong className="text-[#F6F0E7]">Celebration:</strong> {form.celebrationDetails}</p>
+                    <p><strong>Celebration:</strong> {form.celebrationDetails}</p>
                   )}
                   {form.specialRequests && (
-                    <p><strong className="text-[#F6F0E7]">Requests:</strong> {form.specialRequests}</p>
+                    <p><strong>Requests:</strong> {form.specialRequests}</p>
                   )}
                 </div>
               )}
@@ -596,20 +665,20 @@ export default function ReservePage() {
           {/* STEP 6: Final Submit Confirmation */}
           {step === 6 && (
             <div className="py-6 text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+              <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
                 Step 6 — Final Dispatch
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold uppercase">
+              <h2 className="mt-4 font-display text-3xl font-bold uppercase">
                 Ready to Send Your Request?
               </h2>
-              <p className="mx-auto mt-3 max-w-md text-sm text-[#B8A3C9]">
+              <p className="us-text-muted mx-auto mt-3 max-w-md text-sm">
                 We will generate your unique Reference ID immediately and hold your request in our host queue for {form.reservationDate} at {form.preferredTime}.
               </p>
               <button
                 type="button"
                 onClick={handleSubmit}
                 disabled={submitting}
-                className="mt-8 inline-flex items-center gap-2.5 bg-[#D6FF52] px-9 py-4 text-xs font-bold uppercase tracking-[0.2em] text-[#211421] disabled:opacity-60"
+                className="mt-8 inline-flex items-center gap-2.5 bg-[#D6FF52] px-9 py-4 text-xs font-bold uppercase tracking-[0.2em] text-[#211421] shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60"
               >
                 {submitting ? 'Generating Reference ID...' : 'Submit Table Inquiry'}
                 <ArrowRight className="h-4 w-4" />
@@ -618,25 +687,25 @@ export default function ReservePage() {
           )}
 
           {/* Footer Navigation Controls */}
-          <div className="mt-10 flex items-center justify-between border-t border-[#F6F0E7]/12 pt-6">
+          <div className="us-border mt-10 flex items-center justify-between border-t pt-6">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={prevStep}
-                className="inline-flex items-center gap-2 border border-[#F6F0E7]/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#D6FF52]"
+                className="us-border inline-flex items-center gap-2 border px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#211421]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back
               </button>
             ) : (
-              <span className="text-xs text-[#95879A]">Step {step} of 6</span>
+              <span className="us-text-muted text-xs font-medium">Step {step} of 6</span>
             )}
 
             {step < 6 && (
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 bg-[#D6FF52] px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#211421]"
+                className="inline-flex items-center gap-2 bg-[#D6FF52] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#211421] shadow-sm transition-transform hover:-translate-y-0.5"
               >
                 {step === 5 ? 'Proceed to Submit' : 'Continue'}
                 <ArrowRight className="h-4 w-4" />

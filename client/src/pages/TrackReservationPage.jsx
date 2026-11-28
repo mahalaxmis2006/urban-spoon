@@ -165,21 +165,21 @@ export default function TrackReservationPage() {
   })();
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="us-surface pt-28 pb-24">
       <div className="mx-auto max-w-5xl px-5 md:px-10">
         {/* Header */}
-        <div className="border-b border-[#F6F0E7]/14 pb-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+        <div className="us-border border-b pb-8">
+          <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
             Guest Verification Portal
           </p>
-          <h1 className="mt-3 font-display text-4xl font-bold uppercase tracking-[-0.03em] sm:text-6xl">
+          <h1 className="mt-4 font-display text-4xl font-bold uppercase tracking-[-0.03em] sm:text-6xl">
             TRACK YOUR INQUIRY
           </h1>
-          <p className="mt-3 max-w-2xl text-sm text-[#B8A3C9]">
+          <p className="us-text-muted mt-3 max-w-2xl text-sm">
             For your privacy, viewing or modifying a table inquiry requires both your Reference ID and the email address or phone number used at booking.
           </p>
 
-          <div className="mt-6 flex gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={() => {
@@ -188,8 +188,8 @@ export default function TrackReservationPage() {
               }}
               className={`px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] ${
                 mode === 'single'
-                  ? 'bg-[#D6FF52] text-[#211421]'
-                  : 'border border-[#F6F0E7]/20 text-[#F6F0E7]'
+                  ? 'bg-[#D6FF52] text-[#211421] ring-1 ring-[#211421]/25'
+                  : 'us-card us-border border'
               }`}
             >
               Track by Reference ID
@@ -202,8 +202,8 @@ export default function TrackReservationPage() {
               }}
               className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] ${
                 mode === 'history'
-                  ? 'bg-[#D6FF52] text-[#211421]'
-                  : 'border border-[#F6F0E7]/20 text-[#F6F0E7]'
+                  ? 'bg-[#D6FF52] text-[#211421] ring-1 ring-[#211421]/25'
+                  : 'us-card us-border border'
               }`}
             >
               <History className="h-3.5 w-3.5" />
@@ -216,10 +216,10 @@ export default function TrackReservationPage() {
         {mode === 'single' ? (
           <form
             onSubmit={handleTrack}
-            className="mt-8 grid grid-cols-1 gap-4 border border-[#F6F0E7]/16 bg-[#2A1A2B]/40 p-6 md:grid-cols-12"
+            className="us-card us-border mt-8 grid grid-cols-1 gap-4 border p-6 shadow-sm md:grid-cols-12"
           >
             <div className="md:col-span-5">
-              <label htmlFor="track-ref" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8A3C9]">
+              <label htmlFor="track-ref" className="us-text-muted block text-[11px] font-semibold uppercase tracking-[0.18em]">
                 Reference ID
               </label>
               <input
@@ -229,12 +229,12 @@ export default function TrackReservationPage() {
                 value={referenceId}
                 onChange={(e) => setReferenceId(e.target.value.toUpperCase())}
                 placeholder="US-2026-A7K92X"
-                className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3 text-sm uppercase tracking-[0.08em] text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                className="us-input mt-2 w-full border px-4 py-3 text-sm uppercase tracking-[0.08em] focus:border-[#211421] focus:outline-none"
               />
             </div>
 
             <div className="md:col-span-5">
-              <label htmlFor="track-ver" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8A3C9]">
+              <label htmlFor="track-ver" className="us-text-muted block text-[11px] font-semibold uppercase tracking-[0.18em]">
                 Email or Phone Number
               </label>
               <input
@@ -244,7 +244,7 @@ export default function TrackReservationPage() {
                 value={verification}
                 onChange={(e) => setVerification(e.target.value)}
                 placeholder="nadia@sterlingstudio.co or phone"
-                className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                className="us-input mt-2 w-full border px-4 py-3 text-sm focus:border-[#211421] focus:outline-none"
               />
             </div>
 
@@ -262,10 +262,10 @@ export default function TrackReservationPage() {
         ) : (
           <form
             onSubmit={handleHistoryLookup}
-            className="mt-8 flex flex-col gap-4 border border-[#F6F0E7]/16 bg-[#2A1A2B]/40 p-6 sm:flex-row sm:items-end"
+            className="us-card us-border mt-8 flex flex-col gap-4 border p-6 shadow-sm sm:flex-row sm:items-end"
           >
             <div className="flex-1">
-              <label htmlFor="history-ver" className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B8A3C9]">
+              <label htmlFor="history-ver" className="us-text-muted block text-[11px] font-semibold uppercase tracking-[0.18em]">
                 Verified Email or Phone Number
               </label>
               <input
@@ -275,7 +275,7 @@ export default function TrackReservationPage() {
                 value={historyVerification}
                 onChange={(e) => setHistoryVerification(e.target.value)}
                 placeholder="Enter email address or full phone number"
-                className="mt-2 w-full border border-[#F6F0E7]/25 bg-[#211421] px-4 py-3 text-sm text-[#F6F0E7] focus:border-[#D6FF52] focus:outline-none"
+                className="us-input mt-2 w-full border px-4 py-3 text-sm focus:border-[#211421] focus:outline-none"
               />
             </div>
             <button
@@ -299,23 +299,23 @@ export default function TrackReservationPage() {
         {mode === 'history' && historyList && (
           <div className="mt-8 space-y-4">
             {historyList.length === 0 ? (
-              <p className="border border-[#F6F0E7]/14 p-8 text-center text-sm text-[#95879A]">
+              <p className="us-card us-border us-text-muted border p-8 text-center text-sm">
                 No inquiries matched that email or phone number.
               </p>
             ) : (
               historyList.map((item) => (
                 <div
                   key={item.referenceId}
-                  className="flex flex-col justify-between gap-4 border border-[#F6F0E7]/15 bg-[#2A1A2B]/40 p-5 sm:flex-row sm:items-center"
+                  className="us-card us-border flex flex-col justify-between gap-4 border p-5 sm:flex-row sm:items-center"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-display text-lg font-bold text-[#D6FF52]">
+                      <span className="bg-[#211421] px-2.5 py-0.5 font-display text-sm font-bold text-[#D6FF52]">
                         {item.referenceId}
                       </span>
                       <StatusBadge status={item.status} />
                     </div>
-                    <p className="mt-1.5 text-sm text-[#F1EBDD]">
+                    <p className="mt-2 text-sm">
                       {item.reservationDate} at {item.preferredTime} · {item.guestCount} guests · {item.occasion}
                     </p>
                   </div>
@@ -327,7 +327,7 @@ export default function TrackReservationPage() {
                       setVerification(historyVerification);
                       setReservation(item);
                     }}
-                    className="border border-[#F6F0E7]/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#D6FF52] hover:text-[#D6FF52]"
+                    className="us-border border px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#211421]"
                   >
                     Open Details
                   </button>
@@ -340,14 +340,14 @@ export default function TrackReservationPage() {
         {/* Single Reservation Status View */}
         {mode === 'single' && reservation && (
           <div className="mt-10 space-y-8">
-            <div className="border border-[#F6F0E7]/18 bg-[#2A1A2B]/45 p-6 sm:p-9">
-              <div className="flex flex-col justify-between gap-4 border-b border-[#F6F0E7]/14 pb-6 sm:flex-row sm:items-center">
+            <div className="us-card us-border border p-6 shadow-sm sm:p-9">
+              <div className="us-border flex flex-col justify-between gap-4 border-b pb-6 sm:flex-row sm:items-center">
                 <div>
-                  <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#95879A]">
-                    <ShieldCheck className="h-4 w-4 text-[#D6FF52]" />
+                  <div className="us-text-muted flex items-center gap-2 text-xs uppercase tracking-[0.2em]">
+                    <ShieldCheck className="h-4 w-4" />
                     Verified Inquiry
                   </div>
-                  <h2 className="mt-1 font-display text-3xl font-bold text-[#D6FF52]">
+                  <h2 className="mt-2 inline-block bg-[#211421] px-3 py-1 font-display text-2xl font-bold text-[#D6FF52] sm:text-3xl">
                     {reservation.referenceId}
                   </h2>
                 </div>
@@ -355,20 +355,20 @@ export default function TrackReservationPage() {
               </div>
 
               {/* Status Narrative */}
-              <div className="mt-6 border-l-2 border-[#D6FF52] bg-[#211421] p-5">
-                <p className="font-serif text-xl italic text-[#F1EBDD]">
+              <div className="us-muted-box mt-6 border-l-4 border-[#211421] p-5">
+                <p className="font-serif text-xl italic">
                   {STATUS_MESSAGES[reservation.status] || 'Inquiry active.'}
                 </p>
                 {reservation.adminMessage && (
-                  <p className="mt-3 text-sm text-[#B8A3C9]">
-                    <strong className="text-[#F6F0E7]">Host Note:</strong> {reservation.adminMessage}
+                  <p className="us-text-muted mt-3 text-sm">
+                    <strong>Host Note:</strong> {reservation.adminMessage}
                   </p>
                 )}
               </div>
 
               {/* Dynamic Visual Status Timeline */}
               <div className="mt-8">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#95879A]">
+                <p className="us-text-muted text-[11px] font-semibold uppercase tracking-[0.2em]">
                   Status Timeline
                 </p>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
@@ -377,11 +377,11 @@ export default function TrackReservationPage() {
                       key={step.label}
                       className={`border p-4 ${
                         step.done
-                          ? 'border-[#D6FF52] bg-[#211421]'
-                          : 'border-[#F6F0E7]/12 bg-[#180E18]/60 opacity-55'
+                          ? 'border-[#211421] bg-[#211421] text-[#F6F0E7]'
+                          : 'us-muted-box us-border opacity-60'
                       }`}
                     >
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D6FF52]">
+                      <span className={`text-[10px] font-bold uppercase tracking-[0.18em] ${step.done ? 'text-[#D6FF52]' : ''}`}>
                         0{i + 1}
                       </span>
                       <p className="mt-1 font-display text-sm font-semibold">{step.label}</p>
@@ -393,12 +393,12 @@ export default function TrackReservationPage() {
               {/* Admin Suggested Alternatives */}
               {(reservation.suggestedAlternatives?.dates?.length > 0 ||
                 reservation.suggestedAlternatives?.times?.length > 0) && (
-                <div className="mt-6 border border-[#B8A3C9]/40 bg-[#211421] p-5">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#B8A3C9]">
+                <div className="us-muted-box us-border mt-6 border p-5">
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em]">
                     Suggested Alternatives From Our Host
                   </p>
                   {reservation.suggestedAlternatives.note && (
-                    <p className="mt-1 text-sm text-[#F1EBDD]">{reservation.suggestedAlternatives.note}</p>
+                    <p className="us-text-muted mt-1 text-sm">{reservation.suggestedAlternatives.note}</p>
                   )}
                   <div className="mt-3 flex flex-wrap gap-2">
                     {reservation.suggestedAlternatives.dates?.map((d) => (
@@ -409,7 +409,7 @@ export default function TrackReservationPage() {
                           setShowModify(true);
                           setModForm((f) => ({ ...f, requestedDate: d }));
                         }}
-                        className="border border-[#D6FF52]/50 px-3 py-1 text-xs text-[#D6FF52]"
+                        className="bg-[#211421] px-3 py-1 text-xs font-semibold text-[#D6FF52]"
                       >
                         Request {d}
                       </button>
@@ -422,7 +422,7 @@ export default function TrackReservationPage() {
                           setShowModify(true);
                           setModForm((f) => ({ ...f, requestedTime: t }));
                         }}
-                        className="border border-[#D6FF52]/50 px-3 py-1 text-xs text-[#D6FF52]"
+                        className="bg-[#211421] px-3 py-1 text-xs font-semibold text-[#D6FF52]"
                       >
                         Request {t}
                       </button>
@@ -432,40 +432,40 @@ export default function TrackReservationPage() {
               )}
 
               {/* Masked Details Grid */}
-              <div className="mt-8 grid grid-cols-2 gap-5 border-t border-[#F6F0E7]/14 pt-6 sm:grid-cols-4">
+              <div className="us-border mt-8 grid grid-cols-2 gap-5 border-t pt-6 sm:grid-cols-4">
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Guest</p>
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Guest</p>
                   <p className="mt-1 text-sm font-medium">{reservation.customerName}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Masked Contact</p>
-                  <p className="mt-1 text-xs text-[#B8A3C9]">
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Masked Contact</p>
+                  <p className="us-text-muted mt-1 text-xs">
                     {reservation.maskedEmail}
                     <br />
                     {reservation.maskedPhone}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Date & Time</p>
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Date & Time</p>
                   <p className="mt-1 text-sm font-medium">
                     {reservation.reservationDate} · {reservation.preferredTime}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Party & Seating</p>
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Party & Seating</p>
                   <p className="mt-1 text-sm font-medium">
                     {reservation.guestCount} guests · {reservation.seatingPreference}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Inquiry Submitted</p>
-                  <p className="mt-1 text-xs text-[#B8A3C9]">
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Inquiry Submitted</p>
+                  <p className="us-text-muted mt-1 text-xs">
                     {new Date(reservation.createdAt).toLocaleString()}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">Last Updated</p>
-                  <p className="mt-1 text-xs text-[#B8A3C9]">
+                  <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">Last Updated</p>
+                  <p className="us-text-muted mt-1 text-xs">
                     {new Date(reservation.updatedAt).toLocaleString()}
                   </p>
                 </div>
@@ -473,17 +473,17 @@ export default function TrackReservationPage() {
 
               {/* Modification Requests History */}
               {reservation.modificationRequests?.length > 0 && (
-                <div className="mt-6 border-t border-[#F6F0E7]/14 pt-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#95879A]">
+                <div className="us-border mt-6 border-t pt-6">
+                  <p className="us-text-muted text-[11px] font-semibold uppercase tracking-[0.18em]">
                     Requested Changes Log
                   </p>
                   <div className="mt-3 space-y-2">
                     {reservation.modificationRequests.map((m) => (
-                      <div key={m._id} className="flex flex-wrap items-center justify-between gap-2 bg-[#211421] p-3 text-xs">
+                      <div key={m._id} className="us-muted-box flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
                         <span>
                           Requested: {m.requestedDate} at {m.requestedTime} ({m.requestedGuestCount} guests, {m.requestedSeatingPreference})
                         </span>
-                        <span className="font-semibold uppercase tracking-[0.14em] text-[#D6FF52]">
+                        <span className="bg-[#211421] px-2 py-0.5 font-semibold uppercase tracking-[0.14em] text-[#D6FF52]">
                           {m.status}
                         </span>
                       </div>
@@ -493,11 +493,11 @@ export default function TrackReservationPage() {
               )}
 
               {/* Customer Action Buttons */}
-              <div className="mt-8 flex flex-wrap gap-3 border-t border-[#F6F0E7]/14 pt-6">
+              <div className="us-border mt-8 flex flex-wrap gap-3 border-t pt-6">
                 <button
                   type="button"
                   onClick={() => downloadConfirmationPdf(reservation)}
-                  className="inline-flex items-center gap-2 border border-[#F6F0E7]/30 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#D6FF52]"
+                  className="us-border inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#211421]"
                 >
                   <Download className="h-3.5 w-3.5" />
                   Download Confirmation PDF
@@ -511,7 +511,7 @@ export default function TrackReservationPage() {
                         setShowModify((p) => !p);
                         setShowCancel(false);
                       }}
-                      className="inline-flex items-center gap-2 bg-[#B8A3C9] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421]"
+                      className="inline-flex items-center gap-2 bg-[#211421] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#D6FF52]"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       Request Modification
@@ -523,7 +523,7 @@ export default function TrackReservationPage() {
                         setShowCancel((p) => !p);
                         setShowModify(false);
                       }}
-                      className="inline-flex items-center gap-2 border border-[#FF7A8A]/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FF9AA6]"
+                      className="inline-flex items-center gap-2 border border-[#B4233B]/60 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#B4233B]"
                     >
                       <XCircle className="h-3.5 w-3.5" />
                       Cancel Inquiry
@@ -537,33 +537,33 @@ export default function TrackReservationPage() {
             {showModify && (
               <form
                 onSubmit={handleModifySubmit}
-                className="space-y-5 border border-[#B8A3C9]/50 bg-[#211421] p-6"
+                className="us-card us-border space-y-5 border p-6 shadow-sm"
               >
                 <h3 className="font-display text-xl font-semibold">Request Reservation Change</h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.16em] text-[#95879A]">New Date</label>
+                    <label className="us-text-muted block text-[10px] uppercase tracking-[0.16em]">New Date</label>
                     <input
                       type="date"
                       required
                       value={modForm.requestedDate}
                       onChange={(e) => setModForm((f) => ({ ...f, requestedDate: e.target.value }))}
-                      className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+                      className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.16em] text-[#95879A]">New Time</label>
+                    <label className="us-text-muted block text-[10px] uppercase tracking-[0.16em]">New Time</label>
                     <input
                       type="text"
                       required
                       value={modForm.requestedTime}
                       onChange={(e) => setModForm((f) => ({ ...f, requestedTime: e.target.value }))}
                       placeholder="19:30"
-                      className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+                      className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.16em] text-[#95879A]">Guest Count</label>
+                    <label className="us-text-muted block text-[10px] uppercase tracking-[0.16em]">Guest Count</label>
                     <input
                       type="number"
                       min={1}
@@ -573,17 +573,17 @@ export default function TrackReservationPage() {
                       onChange={(e) =>
                         setModForm((f) => ({ ...f, requestedGuestCount: Number(e.target.value) || 2 }))
                       }
-                      className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+                      className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] uppercase tracking-[0.16em] text-[#95879A]">Seating</label>
+                    <label className="us-text-muted block text-[10px] uppercase tracking-[0.16em]">Seating</label>
                     <select
                       value={modForm.requestedSeatingPreference}
                       onChange={(e) =>
                         setModForm((f) => ({ ...f, requestedSeatingPreference: e.target.value }))
                       }
-                      className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+                      className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
                     >
                       {SEATING_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>{opt}</option>
@@ -592,7 +592,7 @@ export default function TrackReservationPage() {
                   </div>
                 </div>
                 <div>
-                  <label className="block text-[10px] uppercase tracking-[0.16em] text-[#95879A]">
+                  <label className="us-text-muted block text-[10px] uppercase tracking-[0.16em]">
                     Updated Special Requests / Reason
                   </label>
                   <textarea
@@ -601,7 +601,7 @@ export default function TrackReservationPage() {
                     onChange={(e) =>
                       setModForm((f) => ({ ...f, requestedSpecialRequests: e.target.value }))
                     }
-                    className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2 text-sm"
+                    className="us-input mt-1.5 w-full border px-3 py-2 text-sm"
                   />
                 </div>
                 <button
@@ -618,12 +618,12 @@ export default function TrackReservationPage() {
             {showCancel && (
               <form
                 onSubmit={handleCancelSubmit}
-                className="space-y-4 border border-[#FF7A8A]/60 bg-[#2E131D]/50 p-6"
+                className="space-y-4 border border-[#B4233B]/60 bg-[#B4233B]/5 p-6"
               >
-                <h3 className="font-display text-xl font-semibold text-[#FF9AA6]">
+                <h3 className="font-display text-xl font-semibold text-[#B4233B]">
                   Confirm Inquiry Cancellation
                 </h3>
-                <p className="text-xs text-[#F1EBDD]/80">
+                <p className="us-text-muted text-xs">
                   Your record remains logged for reference, and our host desk will be notified immediately.
                 </p>
                 <input
@@ -631,12 +631,12 @@ export default function TrackReservationPage() {
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
                   placeholder="Optional reason for cancelling..."
-                  className="w-full border border-[#F6F0E7]/20 bg-[#211421] px-4 py-3 text-sm"
+                  className="us-input w-full border px-4 py-3 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={submittingAction}
-                  className="bg-[#FF7A8A] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#211421]"
+                  className="bg-[#B4233B] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white"
                 >
                   {submittingAction ? 'Cancelling...' : 'Confirm Cancellation'}
                 </button>
@@ -645,18 +645,18 @@ export default function TrackReservationPage() {
 
             {/* Activity History */}
             {reservation.statusHistory?.length > 0 && (
-              <div className="border border-[#F6F0E7]/12 bg-[#180E18] p-6">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#95879A]">
-                  <Clock className="h-3.5 w-3.5 text-[#D6FF52]" />
+              <div className="us-card us-border border p-6">
+                <div className="us-text-muted flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]">
+                  <Clock className="h-3.5 w-3.5" />
                   Activity History
                 </div>
                 <ul className="mt-4 space-y-3 text-xs">
                   {reservation.statusHistory.map((ev, i) => (
-                    <li key={i} className="flex flex-wrap justify-between gap-2 border-b border-[#F6F0E7]/8 pb-2">
-                      <span className="text-[#F1EBDD]">
-                        <strong className="text-[#D6FF52]">{ev.status}</strong> — {ev.note}
+                    <li key={i} className="us-border flex flex-wrap justify-between gap-2 border-b pb-2">
+                      <span>
+                        <strong>{ev.status}</strong> — {ev.note}
                       </span>
-                      <span className="text-[#95879A]">
+                      <span className="us-text-muted">
                         {new Date(ev.timestamp).toLocaleString()}
                       </span>
                     </li>
@@ -666,7 +666,7 @@ export default function TrackReservationPage() {
             )}
 
             <div className="text-right">
-              <Link to="/reserve" className="text-xs uppercase tracking-[0.18em] text-[#B8A3C9] hover:text-[#D6FF52]">
+              <Link to="/reserve" className="us-text-muted text-xs uppercase tracking-[0.18em] hover:underline">
                 Need another table? Submit a new inquiry →
               </Link>
             </div>

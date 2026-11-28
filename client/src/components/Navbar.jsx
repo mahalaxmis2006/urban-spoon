@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 
 const NAV_ITEMS = [
@@ -77,23 +77,25 @@ export default function Navbar() {
     isHome && !scrolled && !mobileOpen
       ? 'bg-transparent border-transparent text-[#F6F0E7]'
       : surfaceMode === 'porcelain'
-        ? 'bg-[#F1EBDD]/95 backdrop-blur-md border-b border-[#251727]/15 text-[#251727]'
+        ? 'bg-[#FAF6ED]/95 backdrop-blur-md border-b border-[#251727]/15 text-[#251727] shadow-sm'
         : 'bg-[#211421]/95 backdrop-blur-md border-b border-[#F6F0E7]/14 text-[#F6F0E7]';
+
+  const onDarkHero = isHome && !scrolled && !mobileOpen;
 
   return (
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${navShellClass}`}>
-      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 md:px-10">
+      <div className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3.5 md:px-10">
         {/* Brand */}
         <Link
           to="/"
           className="group flex items-center gap-3 font-display text-lg font-semibold tracking-[0.16em] uppercase"
         >
-          <span className="inline-block h-2.5 w-2.5 bg-[#D6FF52] transition-transform duration-300 group-hover:rotate-45" />
+          <span className="inline-block h-2.5 w-2.5 bg-[#D6FF52] ring-1 ring-[#211421]/30 transition-transform duration-300 group-hover:rotate-45" />
           <span>URBAN SPOON</span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = item.sectionId
               ? isHome && activeSection === item.sectionId
@@ -104,45 +106,57 @@ export default function Navbar() {
                 key={item.label}
                 to={item.path}
                 onClick={(e) => handleNavClick(item, e)}
-                className="group relative py-1 text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:text-[#D6FF52]"
+                className="group relative py-1 text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:opacity-80"
               >
                 {item.label}
                 <span
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#D6FF52] transition-transform duration-300 origin-left ${
-                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                  }`}
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] transition-transform duration-300 origin-left ${
+                    onDarkHero || surfaceMode === 'plum' ? 'bg-[#D6FF52]' : 'bg-[#211421]'
+                  } ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`}
                 />
               </Link>
             );
           })}
           <Link
             to="/track-reservation"
-            className={`relative py-1 text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:text-[#D6FF52] ${
-              pathname === '/track-reservation' ? 'text-[#D6FF52]' : 'opacity-80'
+            className={`relative py-1 text-xs font-medium uppercase tracking-[0.18em] transition-colors hover:opacity-80 ${
+              pathname === '/track-reservation' ? 'font-bold underline underline-offset-4' : 'opacity-80'
             }`}
           >
             Track Inquiry
           </Link>
         </nav>
 
-        {/* Right Actions */}
-        <div className="flex items-center gap-3">
+        {/* Right Actions: Theme, Reserve, Admin */}
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={toggleSurfaceMode}
-            title={surfaceMode === 'plum' ? 'Switch to Porcelain reading surface' : 'Switch to Midnight Plum surface'}
-            aria-label="Toggle surface contrast mode"
-            className="hidden h-9 w-9 items-center justify-center border border-current/20 transition-colors hover:border-[#D6FF52] hover:text-[#D6FF52] sm:inline-flex"
+            title={surfaceMode === 'porcelain' ? 'Switch to Midnight Plum dark mode' : 'Switch to Warm Porcelain light mode'}
+            aria-label="Toggle light/dark theme"
+            className="hidden h-9 w-9 items-center justify-center border border-current/25 transition-colors hover:border-[#D6FF52] sm:inline-flex"
           >
-            {surfaceMode === 'plum' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {surfaceMode === 'porcelain' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
           </button>
 
           <Link
             to="/reserve"
-            className="hidden items-center gap-2 bg-[#D6FF52] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#211421] transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
+            className="hidden items-center gap-2 bg-[#D6FF52] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421] shadow-sm transition-transform duration-200 hover:-translate-y-0.5 sm:inline-flex"
           >
             Reserve
             <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+
+          <Link
+            to="/admin/login"
+            className={`hidden items-center gap-1.5 border px-3.5 py-2.5 text-xs font-semibold uppercase tracking-[0.15em] transition-colors sm:inline-flex ${
+              onDarkHero || surfaceMode === 'plum'
+                ? 'border-[#F6F0E7]/30 text-[#F6F0E7] hover:border-[#D6FF52] hover:text-[#D6FF52]'
+                : 'border-[#251727]/30 bg-[#211421] text-[#F6F0E7] hover:bg-[#251727]'
+            }`}
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#D6FF52]" />
+            Admin
           </Link>
 
           <button
@@ -159,52 +173,65 @@ export default function Navbar() {
 
       {/* Mobile Editorial Drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#F6F0E7]/15 bg-[#211421] px-6 py-8 text-[#F6F0E7] lg:hidden">
+        <div
+          className={`border-t px-6 py-8 lg:hidden ${
+            surfaceMode === 'porcelain'
+              ? 'border-[#251727]/15 bg-[#FAF6ED] text-[#251727]'
+              : 'border-[#F6F0E7]/15 bg-[#211421] text-[#F6F0E7]'
+          }`}
+        >
           <div className="flex flex-col gap-5">
             {NAV_ITEMS.map((item, idx) => (
               <Link
                 key={item.label}
                 to={item.path}
                 onClick={(e) => handleNavClick(item, e)}
-                className="flex items-baseline justify-between border-b border-[#F6F0E7]/10 pb-3 font-display text-2xl font-medium tracking-tight"
+                className="flex items-baseline justify-between border-b border-current/12 pb-3 font-display text-2xl font-medium tracking-tight"
               >
                 <span>{item.label}</span>
-                <span className="text-xs font-normal tracking-[0.2em] text-[#95879A]">
+                <span className="text-xs font-normal tracking-[0.2em] opacity-60">
                   0{idx + 1}
                 </span>
               </Link>
             ))}
             <Link
               to="/track-reservation"
-              className="flex items-baseline justify-between border-b border-[#F6F0E7]/10 pb-3 font-display text-xl text-[#B8A3C9]"
+              className="flex items-baseline justify-between border-b border-current/12 pb-3 font-display text-xl"
             >
               <span>Track Inquiry</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               to="/feedback"
-              className="flex items-baseline justify-between border-b border-[#F6F0E7]/10 pb-3 font-display text-xl text-[#B8A3C9]"
+              className="flex items-baseline justify-between border-b border-current/12 pb-3 font-display text-xl"
             >
               <span>Guest Notes & Reviews</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
 
-            <div className="mt-2 flex items-center justify-between gap-4">
+            <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <Link
                 to="/reserve"
-                className="flex-1 bg-[#D6FF52] py-3.5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#211421]"
+                className="bg-[#D6FF52] py-3.5 text-center text-xs font-bold uppercase tracking-[0.18em] text-[#211421]"
               >
-                Reserve Your Experience
+                Reserve Table
               </Link>
-              <button
-                type="button"
-                onClick={toggleSurfaceMode}
-                aria-label="Toggle surface contrast"
-                className="flex h-12 w-12 items-center justify-center border border-[#F6F0E7]/20 text-[#F6F0E7]"
+              <Link
+                to="/admin/login"
+                className="flex items-center justify-center gap-2 bg-[#211421] py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-[#F6F0E7]"
               >
-                {surfaceMode === 'plum' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
+                <ShieldCheck className="h-4 w-4 text-[#D6FF52]" />
+                Admin Panel
+              </Link>
             </div>
+            <button
+              type="button"
+              onClick={toggleSurfaceMode}
+              className="flex items-center justify-center gap-2 border border-current/20 py-3 text-xs uppercase tracking-[0.16em]"
+            >
+              {surfaceMode === 'porcelain' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+              {surfaceMode === 'porcelain' ? 'Switch to Midnight Plum' : 'Switch to Light Porcelain'}
+            </button>
           </div>
         </div>
       )}

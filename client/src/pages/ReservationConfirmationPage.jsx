@@ -126,16 +126,16 @@ export default function ReservationConfirmationPage() {
   }
 
   return (
-    <div className="pt-28 pb-24">
+    <div className="us-surface pt-28 pb-24">
       <div className="mx-auto max-w-4xl px-5 md:px-10">
-        <div className="border border-[#F6F0E7]/20 bg-[#2A1A2B]/50 p-7 sm:p-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+        <div className="us-card us-border border p-7 shadow-sm sm:p-12">
+          <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
             Inquiry Logged
           </p>
-          <h1 className="mt-3 font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">
+          <h1 className="mt-4 font-display text-3xl font-bold uppercase leading-tight sm:text-5xl">
             YOUR REQUEST HAS BEEN RECEIVED.
           </h1>
-          <p className="mt-4 max-w-xl font-serif text-xl italic text-[#F1EBDD]">
+          <p className="us-text-muted mt-4 max-w-xl font-serif text-xl italic">
             Every great evening begins somewhere. We have your request and our team will review it shortly.
           </p>
 
@@ -176,7 +176,7 @@ export default function ReservationConfirmationPage() {
           </div>
 
           {/* Summary Grid */}
-          <div className="mt-8 grid grid-cols-1 gap-4 border-t border-[#F6F0E7]/14 pt-8 sm:grid-cols-2">
+          <div className="us-border mt-8 grid grid-cols-1 gap-4 border-t pt-8 sm:grid-cols-2">
             {[
               ['Customer Name', reservation.customerName],
               ['Date', reservation.reservationDate],
@@ -185,13 +185,13 @@ export default function ReservationConfirmationPage() {
               ['Occasion', reservation.occasion],
               ['Seating Preference', reservation.seatingPreference],
             ].map(([label, val]) => (
-              <div key={label} className="border-b border-[#F6F0E7]/10 pb-3">
-                <p className="text-[10px] uppercase tracking-[0.18em] text-[#95879A]">{label}</p>
-                <p className="mt-1 font-display text-base font-medium text-[#F6F0E7]">{val}</p>
+              <div key={label} className="us-border border-b pb-3">
+                <p className="us-text-muted text-[10px] uppercase tracking-[0.18em]">{label}</p>
+                <p className="mt-1 font-display text-base font-medium">{val}</p>
               </div>
             ))}
             <div className="sm:col-span-2 flex items-center justify-between pt-2">
-              <span className="text-[11px] uppercase tracking-[0.18em] text-[#95879A]">
+              <span className="us-text-muted text-[11px] uppercase tracking-[0.18em]">
                 Inquiry Status
               </span>
               <StatusBadge status={reservation.status} />
@@ -199,17 +199,17 @@ export default function ReservationConfirmationPage() {
           </div>
 
           {/* Navigation Buttons */}
-          <div className="mt-10 flex flex-wrap gap-4 border-t border-[#F6F0E7]/14 pt-7">
+          <div className="us-border mt-10 flex flex-wrap gap-4 border-t pt-7">
             <Link
               to={`/track-reservation?ref=${encodeURIComponent(reservation.referenceId)}`}
-              className="inline-flex items-center gap-2 bg-[#F1EBDD] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421] hover:bg-[#D6FF52]"
+              className="us-btn-primary inline-flex items-center gap-2 px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em]"
             >
               <Search className="h-4 w-4" />
               CHECK INQUIRY STATUS
             </Link>
             <Link
               to="/"
-              className="inline-flex items-center gap-2 border border-[#F6F0E7]/25 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F6F0E7] hover:border-[#D6FF52]"
+              className="us-border inline-flex items-center gap-2 border px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] hover:border-[#211421]"
             >
               <ArrowLeft className="h-4 w-4" />
               BACK TO HOME

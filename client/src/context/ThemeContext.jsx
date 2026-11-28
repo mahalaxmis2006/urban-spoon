@@ -3,23 +3,22 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export const ThemeProvider = ({ children }) => {
-  // 'plum' is the signature Midnight Plum + Warm Porcelain alternating editorial contrast
-  // 'porcelain' provides a brighter Warm Porcelain-led reading surface toggle
+  // 'porcelain' (Light Warm Porcelain) is the default; 'plum' is Midnight Plum dark mode
   const [surfaceMode, setSurfaceMode] = useState(
-    () => localStorage.getItem('us_surface_mode') || 'plum'
+    () => localStorage.getItem('us_surface_mode_v2') || 'porcelain'
   );
 
   useEffect(() => {
-    localStorage.setItem('us_surface_mode', surfaceMode);
-    if (surfaceMode === 'porcelain') {
-      document.body.classList.add('theme-porcelain');
+    localStorage.setItem('us_surface_mode_v2', surfaceMode);
+    if (surfaceMode === 'plum') {
+      document.body.classList.add('theme-plum');
     } else {
-      document.body.classList.remove('theme-porcelain');
+      document.body.classList.remove('theme-plum');
     }
   }, [surfaceMode]);
 
   const toggleSurfaceMode = () => {
-    setSurfaceMode((prev) => (prev === 'plum' ? 'porcelain' : 'plum'));
+    setSurfaceMode((prev) => (prev === 'porcelain' ? 'plum' : 'porcelain'));
   };
 
   return (

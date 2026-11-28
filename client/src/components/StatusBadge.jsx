@@ -1,4 +1,6 @@
-const STATUS_STYLES = {
+import { useTheme } from '../context/ThemeContext';
+
+const DARK_STATUS_STYLES = {
   'Pending Review': {
     bg: 'bg-[#F1EBDD]/10 border-[#F1EBDD]/40 text-[#F1EBDD]',
     dot: 'bg-[#F1EBDD]',
@@ -25,19 +27,42 @@ const STATUS_STYLES = {
   },
 };
 
-export default function StatusBadge({ status, lightSurface = false }) {
-  const style = STATUS_STYLES[status] || STATUS_STYLES['Pending Review'];
+const LIGHT_STATUS_STYLES = {
+  'Pending Review': {
+    bg: 'bg-[#251727]/8 border-[#251727]/30 text-[#251727]',
+    dot: 'bg-[#251727]',
+  },
+  Confirmed: {
+    bg: 'bg-[#211421] border-[#211421] text-[#D6FF52]',
+    dot: 'bg-[#D6FF52]',
+  },
+  'Modification Requested': {
+    bg: 'bg-[#B8A3C9]/30 border-[#6B5080] text-[#251727]',
+    dot: 'bg-[#6B5080]',
+  },
+  Declined: {
+    bg: 'bg-[#B4233B]/10 border-[#B4233B]/50 text-[#B4233B]',
+    dot: 'bg-[#B4233B]',
+  },
+  Cancelled: {
+    bg: 'bg-[#95879A]/15 border-[#95879A]/50 text-[#65576B]',
+    dot: 'bg-[#65576B]',
+  },
+  Completed: {
+    bg: 'bg-[#D6FF52]/40 border-[#211421]/30 text-[#211421]',
+    dot: 'bg-[#211421]',
+  },
+};
 
-  const lightOverride =
-    lightSurface && status === 'Confirmed'
-      ? 'bg-[#211421] border-[#211421] text-[#D6FF52]'
-      : lightSurface && status === 'Pending Review'
-        ? 'bg-[#251727]/10 border-[#251727]/35 text-[#251727]'
-        : style.bg;
+export default function StatusBadge({ status, lightSurface }) {
+  const { surfaceMode } = useTheme();
+  const useLight = lightSurface !== undefined ? lightSurface : surfaceMode === 'porcelain';
+  const map = useLight ? LIGHT_STATUS_STYLES : DARK_STATUS_STYLES;
+  const style = map[status] || map['Pending Review'];
 
   return (
     <span
-      className={`inline-flex items-center gap-2 border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${lightOverride}`}
+      className={`inline-flex items-center gap-2 border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] ${style.bg}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
       {status}

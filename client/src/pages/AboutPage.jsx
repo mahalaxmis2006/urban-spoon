@@ -21,9 +21,9 @@ const TEAM_NOTES = [
 
 export default function AboutPage() {
   return (
-    <div className="pt-28">
+    <div className="us-surface pt-28">
       <section className="mx-auto max-w-[1400px] px-5 pb-16 md:px-10 md:pb-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+        <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
           Our Story
         </p>
         <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.96] tracking-[-0.04em] sm:text-7xl">
@@ -31,8 +31,8 @@ export default function AboutPage() {
         </h1>
 
         <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-6 text-base leading-relaxed text-[#F1EBDD]/85 lg:col-span-5">
-            <p className="font-serif text-2xl italic text-[#F6F0E7]">
+          <div className="us-text-muted space-y-6 text-base leading-relaxed lg:col-span-5">
+            <p className="font-serif text-2xl italic opacity-95">
               “Food is not just served. It is experienced.”
             </p>
             <p>

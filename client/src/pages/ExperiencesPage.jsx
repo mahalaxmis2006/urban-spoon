@@ -33,15 +33,15 @@ const SPACES = [
 
 export default function ExperiencesPage() {
   return (
-    <div className="pt-28 pb-24">
-      <section className="mx-auto max-w-[1400px] border-b border-[#F6F0E7]/14 px-5 pb-14 md:px-10">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
+    <div className="us-surface pt-28 pb-24">
+      <section className="us-border mx-auto max-w-[1400px] border-b px-5 pb-14 md:px-10">
+        <p className="inline-block bg-[#211421] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#D6FF52]">
           Spaces & Gatherings
         </p>
-        <h1 className="mt-3 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.04em] sm:text-7xl">
+        <h1 className="mt-4 max-w-4xl font-display text-5xl font-bold uppercase leading-[0.95] tracking-[-0.04em] sm:text-7xl">
           BUILT FOR BIRTHDAYS, TOASTS & QUIET NIGHTS.
         </h1>
-        <p className="mt-5 max-w-2xl text-base text-[#B8A3C9]">
+        <p className="us-text-muted mt-5 max-w-2xl text-base">
           Whether it is two seats for a Tuesday conversation or eighteen guests around our private walnut table, every inquiry receives personal review from our host desk.
         </p>
       </section>
@@ -50,7 +50,7 @@ export default function ExperiencesPage() {
         {SPACES.map((space, idx) => (
           <div
             key={space.name}
-            className="grid grid-cols-1 items-center gap-10 border-b border-[#F6F0E7]/12 pb-16 lg:grid-cols-12"
+            className="us-border grid grid-cols-1 items-center gap-10 border-b pb-16 lg:grid-cols-12"
           >
             <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
               <img
@@ -60,7 +60,7 @@ export default function ExperiencesPage() {
               />
             </div>
             <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-              <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-[#D6FF52]">
+              <div className="us-text-muted flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]">
                 <span>0{idx + 1}</span>
                 <span>·</span>
                 <span>{space.capacity}</span>
@@ -68,8 +68,8 @@ export default function ExperiencesPage() {
               <h2 className="mt-3 font-display text-3xl font-bold uppercase sm:text-4xl">
                 {space.name}
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-[#B8A3C9]">{space.description}</p>
-              <ul className="mt-6 space-y-2 border-l border-[#D6FF52]/50 pl-4 text-sm text-[#F1EBDD]">
+              <p className="us-text-muted mt-4 text-base leading-relaxed">{space.description}</p>
+              <ul className="mt-6 space-y-2 border-l-2 border-[#D6FF52] pl-4 text-sm font-medium">
                 {space.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
