@@ -4,11 +4,15 @@
   "private": true,
   "description": "URBAN SPOON — Culinary Experiences (MERN Stack)",
   "scripts": {
-    "install:all": "npm --prefix server install && npm --prefix client install",
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently --kill-others-on-fail -n SERVER,CLIENT -c magenta,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "seed": "node server/scripts/seed.js",
     "build": "npm --prefix client run build",
     "start": "node server/server.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
   }
 }

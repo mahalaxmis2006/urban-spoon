@@ -694,18 +694,15 @@ Make sure MongoDB is running locally on `127.0.0.1:27017` (or set your MongoDB A
 npm --prefix server run seed
 ```
 
-### Step 8: Start the Backend
+### Step 8: Start Both Frontend and Backend Together
+From `urban-spoon/`, start both the Express server and Vite dev server with one command:
 ```bash
-npm run dev:server
+npm run dev
 ```
 
-### Step 9: Start the Frontend
-In a second terminal:
-```bash
-npm run dev:client
-```
+*(Or start them separately in two terminals using `npm run dev:server` and `npm run dev:client`.)*
 
-### Step 10: Open in Browser
+### Step 9: Open in Browser
 Visit `http://localhost:5173` for the public website and `http://localhost:5173/admin/login` for the admin console.
 
 ---
@@ -740,7 +737,14 @@ Visit `http://localhost:5173` for the public website and `http://localhost:5173/
 
 ## 17. Running the Application
 
-Run the backend and frontend in two separate terminals from `urban-spoon/`:
+### Single Command (Recommended)
+Run both the backend API (`5000`) and Vite React frontend (`5173`) concurrently from `urban-spoon/`:
+```bash
+npm run dev
+```
+
+### Separate Terminals (Optional)
+Run the backend and frontend individually from `urban-spoon/`:
 
 - **Terminal 1 — Backend API (`server/`):**
   ```bash
