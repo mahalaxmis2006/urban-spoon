@@ -29,19 +29,19 @@ export default function AdminCustomersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+        <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
           Guest Directory
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold uppercase">Customers</h1>
+        <h1 className="mt-2 font-display text-3xl font-bold uppercase">Customers</h1>
       </div>
 
       {loading ? (
         <PanelSkeleton rows={5} />
       ) : (
-        <div className="overflow-x-auto border border-[#F6F0E7]/12 bg-[#211421]">
+        <div className="us-card us-border overflow-x-auto border">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#F6F0E7]/12 text-[10px] uppercase tracking-[0.18em] text-[#95879A]">
+              <tr className="us-border us-text-muted border-b text-[10px] uppercase tracking-[0.18em]">
                 <th className="px-4 py-3.5">Guest</th>
                 <th className="px-4 py-3.5">Contact</th>
                 <th className="px-4 py-3.5">Inquiries</th>
@@ -50,35 +50,35 @@ export default function AdminCustomersPage() {
                 <th className="px-4 py-3.5">Occasions & Dietary Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F6F0E7]/10">
+            <tbody className="divide-y divide-current/10">
               {customers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-10 text-center text-[#95879A]">
+                  <td colSpan={6} className="us-text-muted py-10 text-center">
                     No guest records yet.
                   </td>
                 </tr>
               ) : (
                 customers.map((c) => (
-                  <tr key={c.email} className="hover:bg-[#2A1A2B]/40">
-                    <td className="px-4 py-3.5 font-medium text-[#F6F0E7]">{c.customerName}</td>
-                    <td className="px-4 py-3.5 text-[#B8A3C9]">
+                  <tr key={c.email} className="hover:bg-[#D6FF52]/10">
+                    <td className="px-4 py-3.5 font-medium">{c.customerName}</td>
+                    <td className="px-4 py-3.5">
                       <p>{c.email}</p>
-                      <p className="text-[11px] text-[#95879A]">{c.phone}</p>
+                      <p className="us-text-muted text-[11px]">{c.phone}</p>
                     </td>
                     <td className="px-4 py-3.5 font-display text-sm font-semibold">{c.totalInquiries}</td>
-                    <td className="px-4 py-3.5 font-display text-sm font-semibold text-[#D6FF52]">
+                    <td className="us-accent-ink px-4 py-3.5 font-display text-sm font-semibold">
                       {c.confirmedCount}
                     </td>
                     <td className="px-4 py-3.5">{c.lastDate}</td>
                     <td className="px-4 py-3.5">
                       <div className="flex flex-wrap gap-1">
                         {(c.occasions || []).map((o) => (
-                          <span key={o} className="border border-[#F6F0E7]/15 px-2 py-0.5 text-[10px]">
+                          <span key={o} className="us-border border px-2 py-0.5 text-[10px]">
                             {o}
                           </span>
                         ))}
                         {(c.dietaryNotes || []).map((d) => (
-                          <span key={d} className="border border-[#D6FF52]/40 px-2 py-0.5 text-[10px] text-[#D6FF52]">
+                          <span key={d} className="bg-[#D6FF52] px-2 py-0.5 text-[10px] font-semibold text-[#211421]">
                             {d}
                           </span>
                         ))}

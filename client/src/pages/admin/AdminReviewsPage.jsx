@@ -49,11 +49,11 @@ export default function AdminReviewsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+        <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
           Moderation
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold uppercase">Guest Reviews</h1>
-        <p className="mt-1 text-xs text-[#95879A]">
+        <h1 className="mt-2 font-display text-3xl font-bold uppercase">Guest Reviews</h1>
+        <p className="us-text-muted mt-1 text-xs">
           Only approved reviews appear in the public homepage carousel.
         </p>
       </div>
@@ -65,22 +65,22 @@ export default function AdminReviewsPage() {
           {reviews.map((rev) => (
             <div
               key={rev._id}
-              className="flex flex-col justify-between gap-4 border border-[#F6F0E7]/14 bg-[#211421] p-5 sm:flex-row sm:items-start"
+              className="us-card us-border flex flex-col justify-between gap-4 border p-5 sm:flex-row sm:items-start"
             >
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-display text-base font-semibold">{rev.customerName}</span>
-                  <span className="text-xs text-[#95879A]">{rev.email}</span>
+                  <span className="us-text-muted text-xs">{rev.email}</span>
                   {rev.reservationReference && (
-                    <span className="border border-[#F6F0E7]/15 px-2 py-0.5 text-[10px] text-[#D6FF52]">
+                    <span className="bg-[#211421] px-2 py-0.5 text-[10px] font-semibold text-[#D6FF52]">
                       {rev.reservationReference}
                     </span>
                   )}
                   <span
                     className={`px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] ${
                       rev.approved
-                        ? 'bg-[#D6FF52]/15 text-[#D6FF52]'
-                        : 'bg-[#95879A]/20 text-[#95879A]'
+                        ? 'bg-[#D6FF52] text-[#211421]'
+                        : 'us-muted-box us-text-muted border border-current/20'
                     }`}
                   >
                     {rev.approved ? 'Published' : 'Hidden / Pending'}
@@ -92,14 +92,14 @@ export default function AdminReviewsPage() {
                     <Star
                       key={i}
                       className={`h-3.5 w-3.5 ${
-                        i < rev.rating ? 'fill-[#D6FF52] text-[#D6FF52]' : 'text-[#95879A]'
+                        i < rev.rating ? 'fill-[#211421] text-[#211421]' : 'text-[#95879A]'
                       }`}
                     />
                   ))}
-                  <span className="ml-2 text-xs text-[#B8A3C9]">{rev.category}</span>
+                  <span className="us-text-muted ml-2 text-xs">{rev.category}</span>
                 </div>
 
-                <p className="max-w-2xl text-sm text-[#F1EBDD]">{rev.message}</p>
+                <p className="max-w-2xl text-sm">{rev.message}</p>
               </div>
 
               <div className="flex shrink-0 gap-2">
@@ -108,7 +108,7 @@ export default function AdminReviewsPage() {
                   onClick={() => toggleApprove(rev)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
                     rev.approved
-                      ? 'border border-[#F6F0E7]/25 text-[#F1EBDD]'
+                      ? 'us-border border'
                       : 'bg-[#D6FF52] text-[#211421]'
                   }`}
                 >
@@ -119,7 +119,7 @@ export default function AdminReviewsPage() {
                   type="button"
                   onClick={() => handleDelete(rev)}
                   aria-label="Delete review"
-                  className="border border-[#FF7A8A]/40 p-2 text-[#FF9AA6] hover:border-[#FF7A8A]"
+                  className="border border-[#B4233B]/40 p-2 text-[#B4233B] hover:border-[#B4233B]"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

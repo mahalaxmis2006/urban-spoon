@@ -158,15 +158,15 @@ export default function AdminMenuPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+          <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
             Kitchen Catalog
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold uppercase">Menu Management</h1>
+          <h1 className="mt-2 font-display text-3xl font-bold uppercase">Menu Management</h1>
         </div>
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 bg-[#D6FF52] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421]"
+          className="inline-flex items-center gap-2 bg-[#D6FF52] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421] ring-1 ring-[#211421]/20"
         >
           <Plus className="h-4 w-4" />
           Add New Dish
@@ -180,7 +180,7 @@ export default function AdminMenuPage() {
           {items.map((dish) => (
             <div
               key={dish._id}
-              className="flex flex-col justify-between border border-[#F6F0E7]/12 bg-[#211421] p-4"
+              className="us-card us-border flex flex-col justify-between border p-4"
             >
               <div>
                 <div className="flex gap-4">
@@ -191,15 +191,15 @@ export default function AdminMenuPage() {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#95879A]">
+                      <span className="us-text-muted text-[10px] uppercase tracking-[0.16em]">
                         {dish.category}
                       </span>
-                      <span className="font-display text-base font-bold text-[#D6FF52]">
+                      <span className="bg-[#211421] px-2 py-0.5 font-display text-sm font-bold text-[#D6FF52]">
                         {formatINR(dish.price)}
                       </span>
                     </div>
                     <h2 className="mt-1 truncate font-display text-lg font-semibold">{dish.name}</h2>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#B8A3C9]">{dish.description}</p>
+                    <p className="us-text-muted mt-1 line-clamp-2 text-xs">{dish.description}</p>
                   </div>
                 </div>
 
@@ -207,10 +207,10 @@ export default function AdminMenuPage() {
                   <button
                     type="button"
                     onClick={() => quickToggle(dish, 'availability')}
-                    className={`px-2.5 py-1 font-semibold ${
+                    className={`border px-2.5 py-1 font-semibold ${
                       dish.availability
-                        ? 'bg-[#D6FF52]/15 text-[#D6FF52] border border-[#D6FF52]/50'
-                        : 'bg-[#FF7A8A]/15 text-[#FF9AA6] border border-[#FF7A8A]/50'
+                        ? 'border-[#211421]/30 bg-[#D6FF52] text-[#211421]'
+                        : 'border-[#B4233B]/50 bg-[#B4233B]/10 text-[#B4233B]'
                     }`}
                   >
                     {dish.availability ? 'Available' : 'Sold Out'}
@@ -218,34 +218,34 @@ export default function AdminMenuPage() {
                   <button
                     type="button"
                     onClick={() => quickToggle(dish, 'isPopular')}
-                    className={`px-2.5 py-1 border ${
+                    className={`border px-2.5 py-1 ${
                       dish.isPopular
-                        ? 'border-[#B8A3C9] bg-[#B8A3C9]/20 text-[#F6F0E7]'
-                        : 'border-[#F6F0E7]/15 text-[#95879A]'
+                        ? 'border-[#211421] bg-[#211421] text-[#D6FF52]'
+                        : 'us-border us-text-muted'
                     }`}
                   >
                     {dish.isPopular ? 'Popular ★' : 'Mark Popular'}
                   </button>
                   {dish.isChefSpecial && (
-                    <span className="inline-flex items-center gap-1 border border-[#F6F0E7]/20 px-2 py-1 text-[#F1EBDD]">
-                      <Sparkles className="h-3 w-3 text-[#D6FF52]" /> Chef Pick
+                    <span className="us-border inline-flex items-center gap-1 border px-2 py-1">
+                      <Sparkles className="h-3 w-3" /> Chef Pick
                     </span>
                   )}
                 </div>
               </div>
 
-              <div className="mt-4 flex items-center justify-end gap-2 border-t border-[#F6F0E7]/10 pt-3">
+              <div className="us-border mt-4 flex items-center justify-end gap-2 border-t pt-3">
                 <button
                   type="button"
                   onClick={() => openEdit(dish)}
-                  className="inline-flex items-center gap-1 border border-[#F6F0E7]/20 px-3 py-1.5 text-xs hover:border-[#D6FF52]"
+                  className="us-border inline-flex items-center gap-1 border px-3 py-1.5 text-xs hover:border-[#211421]"
                 >
                   <Edit3 className="h-3.5 w-3.5" /> Edit
                 </button>
                 <button
                   type="button"
                   onClick={() => handleDelete(dish)}
-                  className="inline-flex items-center gap-1 border border-[#FF7A8A]/30 px-3 py-1.5 text-xs text-[#FF9AA6] hover:border-[#FF7A8A]"
+                  className="inline-flex items-center gap-1 border border-[#B4233B]/35 px-3 py-1.5 text-xs text-[#B4233B] hover:border-[#B4233B]"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Delete
                 </button>

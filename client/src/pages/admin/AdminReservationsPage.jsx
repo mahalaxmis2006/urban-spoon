@@ -227,10 +227,10 @@ export default function AdminReservationsPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+          <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
             Inquiry Desk
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold uppercase">Reservations</h1>
+          <h1 className="mt-2 font-display text-3xl font-bold uppercase">Reservations</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
@@ -238,8 +238,8 @@ export default function AdminReservationsPage() {
             onClick={() => setViewMode('list')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
               viewMode === 'list'
-                ? 'bg-[#D6FF52] text-[#211421]'
-                : 'border border-[#F6F0E7]/20 text-[#F1EBDD]'
+                ? 'bg-[#D6FF52] text-[#211421] ring-1 ring-[#211421]/20'
+                : 'us-card us-border border'
             }`}
           >
             <List className="h-3.5 w-3.5" />
@@ -250,8 +250,8 @@ export default function AdminReservationsPage() {
             onClick={() => setViewMode('calendar')}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] ${
               viewMode === 'calendar'
-                ? 'bg-[#D6FF52] text-[#211421]'
-                : 'border border-[#F6F0E7]/20 text-[#F1EBDD]'
+                ? 'bg-[#D6FF52] text-[#211421] ring-1 ring-[#211421]/20'
+                : 'us-card us-border border'
             }`}
           >
             <CalendarIcon className="h-3.5 w-3.5" />
@@ -260,7 +260,7 @@ export default function AdminReservationsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 border border-[#F6F0E7]/25 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em] hover:border-[#D6FF52]"
+            className="us-card us-border inline-flex items-center gap-1.5 border px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.14em]"
           >
             <Download className="h-3.5 w-3.5" />
             Export CSV
@@ -270,9 +270,9 @@ export default function AdminReservationsPage() {
 
       {/* Filters */}
       {viewMode === 'list' ? (
-        <div className="grid grid-cols-1 gap-3 border border-[#F6F0E7]/12 bg-[#211421] p-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="us-card us-border grid grid-cols-1 gap-3 border p-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#95879A]" />
+            <Search className="us-text-muted pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2" />
             <input
               type="text"
               value={q}
@@ -281,7 +281,7 @@ export default function AdminReservationsPage() {
                 setQ(e.target.value);
               }}
               placeholder="Search Ref ID, guest name, email..."
-              className="w-full border border-[#F6F0E7]/20 bg-[#180E18] py-2 pl-9 pr-3 text-xs focus:border-[#D6FF52] focus:outline-none"
+              className="us-input w-full border py-2 pl-9 pr-3 text-xs focus:border-[#211421] focus:outline-none"
             />
           </div>
 
@@ -292,7 +292,7 @@ export default function AdminReservationsPage() {
               setPage(1);
               setStatusFilter(e.target.value);
             }}
-            className="border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2 text-xs"
+            className="us-input border px-3 py-2 text-xs"
           >
             {STATUSES.map((s) => (
               <option key={s} value={s}>{s}</option>
@@ -307,7 +307,7 @@ export default function AdminReservationsPage() {
               setPage(1);
               setDateFilter(e.target.value);
             }}
-            className="border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2 text-xs"
+            className="us-input border px-3 py-2 text-xs"
           />
 
           <div className="flex gap-2">
@@ -320,13 +320,13 @@ export default function AdminReservationsPage() {
                 setPage(1);
                 setMinGuests(e.target.value);
               }}
-              className="w-24 border border-[#F6F0E7]/20 bg-[#180E18] px-2.5 py-2 text-xs"
+              className="us-input w-24 border px-2.5 py-2 text-xs"
             />
             <select
               aria-label="Sort reservations"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="flex-1 border border-[#F6F0E7]/20 bg-[#180E18] px-2.5 py-2 text-xs"
+              className="us-input flex-1 border px-2.5 py-2 text-xs"
             >
               <option value="newest">Newest</option>
               <option value="date_asc">Soonest Dining</option>
@@ -336,7 +336,7 @@ export default function AdminReservationsPage() {
           </div>
         </div>
       ) : (
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-[#F6F0E7]/12 bg-[#211421] p-4">
+        <div className="us-card us-border flex flex-wrap items-center justify-between gap-3 border p-4">
           <div className="flex gap-2">
             {['daily', 'weekly', 'monthly'].map((sc) => (
               <button
@@ -346,7 +346,7 @@ export default function AdminReservationsPage() {
                 className={`px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] ${
                   calendarScope === sc
                     ? 'bg-[#D6FF52] text-[#211421]'
-                    : 'border border-[#F6F0E7]/20'
+                    : 'us-border border'
                 }`}
               >
                 {sc}
@@ -354,14 +354,14 @@ export default function AdminReservationsPage() {
             ))}
           </div>
           <div className="flex items-center gap-3 text-xs">
-            <span className="text-[#95879A]">
+            <span className="us-text-muted">
               Showing {calendarRange.start} → {calendarRange.end}
             </span>
             <input
               type="date"
               value={calendarAnchor}
               onChange={(e) => setCalendarAnchor(e.target.value)}
-              className="border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-1.5"
+              className="us-input border px-3 py-1.5"
             />
           </div>
         </div>
@@ -371,11 +371,11 @@ export default function AdminReservationsPage() {
       {loading ? (
         <PanelSkeleton rows={5} />
       ) : viewMode === 'list' ? (
-        <div className="border border-[#F6F0E7]/12 bg-[#211421]">
+        <div className="us-card us-border border">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#F6F0E7]/12 text-[10px] uppercase tracking-[0.18em] text-[#95879A]">
+                <tr className="us-border us-text-muted border-b text-[10px] uppercase tracking-[0.18em]">
                   <th className="px-4 py-3.5">Ref ID</th>
                   <th className="px-4 py-3.5">Guest</th>
                   <th className="px-4 py-3.5">Schedule</th>
@@ -385,39 +385,39 @@ export default function AdminReservationsPage() {
                   <th className="px-4 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F6F0E7]/10">
+              <tbody className="divide-y divide-current/10">
                 {rows.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-12 text-center text-[#95879A]">
+                    <td colSpan={7} className="us-text-muted py-12 text-center">
                       No inquiries match those filters.
                     </td>
                   </tr>
                 ) : (
                   rows.map((r) => (
-                    <tr key={r._id} className="hover:bg-[#2A1A2B]/40">
-                      <td className="px-4 py-3.5 font-display font-bold text-[#D6FF52]">
-                        {r.referenceId}
+                    <tr key={r._id} className="hover:bg-[#D6FF52]/10">
+                      <td className="px-4 py-3.5 font-display font-bold">
+                        <span className="bg-[#211421] px-2 py-0.5 text-[#D6FF52]">{r.referenceId}</span>
                       </td>
                       <td className="px-4 py-3.5">
-                        <p className="font-medium text-[#F6F0E7]">{r.customerName}</p>
-                        <p className="text-[11px] text-[#95879A]">{r.email}</p>
+                        <p className="font-medium">{r.customerName}</p>
+                        <p className="us-text-muted text-[11px]">{r.email}</p>
                       </td>
                       <td className="px-4 py-3.5">
                         <p>{r.reservationDate}</p>
-                        <p className="text-[#B8A3C9]">{r.preferredTime} · {r.seatingPreference}</p>
+                        <p className="us-text-muted">{r.preferredTime} · {r.seatingPreference}</p>
                       </td>
                       <td className="px-4 py-3.5 font-display text-sm font-semibold">{r.guestCount}</td>
                       <td className="px-4 py-3.5">
                         <div className="flex flex-wrap gap-1">
                           {r.hasConflict && (
-                            <span className="inline-flex items-center gap-1 border border-[#FF7A8A] bg-[#2E131D] px-2 py-0.5 text-[10px] text-[#FF9AA6]">
+                            <span className="inline-flex items-center gap-1 border border-[#B4233B] bg-[#B4233B]/10 px-2 py-0.5 text-[10px] text-[#B4233B]">
                               <AlertTriangle className="h-3 w-3" /> Capacity Alert
                             </span>
                           )}
                           {(r.priorityTags || []).map((tag) => (
                             <span
                               key={tag}
-                              className="border border-[#B8A3C9]/40 px-2 py-0.5 text-[10px] text-[#B8A3C9]"
+                              className="us-border border px-2 py-0.5 text-[10px]"
                             >
                               {tag}
                             </span>
@@ -431,7 +431,7 @@ export default function AdminReservationsPage() {
                         <button
                           type="button"
                           onClick={() => openDetail(r._id)}
-                          className="border border-[#F6F0E7]/25 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[#D6FF52] hover:text-[#D6FF52]"
+                          className="us-border border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] hover:border-[#211421]"
                         >
                           Inspect
                         </button>
@@ -444,7 +444,7 @@ export default function AdminReservationsPage() {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-[#F6F0E7]/12 px-4 py-3 text-xs text-[#95879A]">
+          <div className="us-border us-text-muted flex items-center justify-between border-t px-4 py-3 text-xs">
             <span>
               Page {pagination.page} of {pagination.totalPages} ({pagination.total} total)
             </span>
@@ -453,7 +453,7 @@ export default function AdminReservationsPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => p - 1)}
-                className="border border-[#F6F0E7]/20 px-3 py-1 disabled:opacity-40"
+                className="us-border border px-3 py-1 disabled:opacity-40"
               >
                 Prev
               </button>
@@ -461,7 +461,7 @@ export default function AdminReservationsPage() {
                 type="button"
                 disabled={page >= pagination.totalPages}
                 onClick={() => setPage((p) => p + 1)}
-                className="border border-[#F6F0E7]/20 px-3 py-1 disabled:opacity-40"
+                className="us-border border px-3 py-1 disabled:opacity-40"
               >
                 Next
               </button>
@@ -472,15 +472,15 @@ export default function AdminReservationsPage() {
         /* Calendar View */
         <div className="space-y-4">
           {groupedCalendar.length === 0 ? (
-            <div className="border border-[#F6F0E7]/12 bg-[#211421] p-10 text-center text-sm text-[#95879A]">
+            <div className="us-card us-border us-text-muted border p-10 text-center text-sm">
               No reservations scheduled in this {calendarScope} window.
             </div>
           ) : (
             groupedCalendar.map(([dateStr, items]) => (
-              <div key={dateStr} className="border border-[#F6F0E7]/12 bg-[#211421] p-5">
-                <div className="flex items-center justify-between border-b border-[#F6F0E7]/10 pb-3">
-                  <h3 className="font-display text-lg font-semibold text-[#D6FF52]">{dateStr}</h3>
-                  <span className="text-xs text-[#95879A]">{items.length} bookings</span>
+              <div key={dateStr} className="us-card us-border border p-5">
+                <div className="us-border flex items-center justify-between border-b pb-3">
+                  <h3 className="us-accent-ink font-display text-lg font-semibold">{dateStr}</h3>
+                  <span className="us-text-muted text-xs">{items.length} bookings</span>
                 </div>
                 <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {items.map((item) => (
@@ -488,16 +488,16 @@ export default function AdminReservationsPage() {
                       key={item._id}
                       type="button"
                       onClick={() => openDetail(item._id)}
-                      className="border border-[#F6F0E7]/14 bg-[#180E18] p-4 text-left hover:border-[#D6FF52]"
+                      className="us-muted-box us-border border p-4 text-left hover:border-[#211421]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-display text-base font-bold text-[#F6F0E7]">
+                        <span className="font-display text-base font-bold">
                           {item.preferredTime} · {item.guestCount}g
                         </span>
                         <StatusBadge status={item.status} />
                       </div>
                       <p className="mt-2 text-sm font-medium">{item.customerName}</p>
-                      <p className="mt-0.5 text-xs text-[#95879A]">
+                      <p className="us-text-muted mt-0.5 text-xs">
                         {item.referenceId} · {item.seatingPreference}
                       </p>
                     </button>

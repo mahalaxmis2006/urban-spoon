@@ -97,10 +97,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+        <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
           Floor & Operations
         </p>
-        <h1 className="mt-1 font-display text-3xl font-bold uppercase">
+        <h1 className="mt-2 font-display text-3xl font-bold uppercase">
           Capacity, Newsletter & Audit Log
         </h1>
       </div>
@@ -108,13 +108,13 @@ export default function AdminSettingsPage() {
       {/* Capacity Settings */}
       <form
         onSubmit={handleSave}
-        className="space-y-5 border border-[#F6F0E7]/12 bg-[#211421] p-6"
+        className="us-card us-border space-y-5 border p-6"
       >
         <h2 className="font-display text-xl font-semibold">Seating Capacity & Service Rules</h2>
 
         <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-3">
           <div>
-            <label className="block uppercase tracking-[0.16em] text-[#95879A]">
+            <label className="us-text-muted block uppercase tracking-[0.16em]">
               Max Seating Capacity
             </label>
             <input
@@ -123,11 +123,11 @@ export default function AdminSettingsPage() {
               max={500}
               value={form.maxSeatingCapacity}
               onChange={(e) => setForm((f) => ({ ...f, maxSeatingCapacity: e.target.value }))}
-              className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+              className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-[0.16em] text-[#95879A]">
+            <label className="us-text-muted block uppercase tracking-[0.16em]">
               Max Guests Per Time Slot
             </label>
             <input
@@ -136,11 +136,11 @@ export default function AdminSettingsPage() {
               max={200}
               value={form.maxGuestsPerSlot}
               onChange={(e) => setForm((f) => ({ ...f, maxGuestsPerSlot: e.target.value }))}
-              className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+              className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-[0.16em] text-[#95879A]">
+            <label className="us-text-muted block uppercase tracking-[0.16em]">
               Booking Cutoff (Hours Before)
             </label>
             <input
@@ -149,25 +149,25 @@ export default function AdminSettingsPage() {
               max={72}
               value={form.bookingCutoffHours}
               onChange={(e) => setForm((f) => ({ ...f, bookingCutoffHours: e.target.value }))}
-              className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5 text-sm"
+              className="us-input mt-1.5 w-full border px-3 py-2.5 text-sm"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
           <div>
-            <label className="block uppercase tracking-[0.16em] text-[#95879A]">
+            <label className="us-text-muted block uppercase tracking-[0.16em]">
               Available Time Slots (comma-separated HH:mm)
             </label>
             <input
               type="text"
               value={form.slotsText}
               onChange={(e) => setForm((f) => ({ ...f, slotsText: e.target.value }))}
-              className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5"
+              className="us-input mt-1.5 w-full border px-3 py-2.5"
             />
           </div>
           <div>
-            <label className="block uppercase tracking-[0.16em] text-[#95879A]">
+            <label className="us-text-muted block uppercase tracking-[0.16em]">
               Closed Dates / Holidays (comma-separated YYYY-MM-DD)
             </label>
             <input
@@ -175,7 +175,7 @@ export default function AdminSettingsPage() {
               value={form.closedDatesText}
               onChange={(e) => setForm((f) => ({ ...f, closedDatesText: e.target.value }))}
               placeholder="2026-12-25, 2027-01-01"
-              className="mt-1.5 w-full border border-[#F6F0E7]/20 bg-[#180E18] px-3 py-2.5"
+              className="us-input mt-1.5 w-full border px-3 py-2.5"
             />
           </div>
         </div>
@@ -183,7 +183,7 @@ export default function AdminSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 bg-[#D6FF52] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#211421]"
+          className="inline-flex items-center gap-2 bg-[#D6FF52] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#211421] ring-1 ring-[#211421]/20"
         >
           <Save className="h-3.5 w-3.5" />
           {saving ? 'Saving...' : 'Save Operational Settings'}
@@ -191,7 +191,7 @@ export default function AdminSettingsPage() {
       </form>
 
       {/* Newsletter Subscribers */}
-      <div className="border border-[#F6F0E7]/12 bg-[#211421] p-6">
+      <div className="us-card us-border border p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="font-display text-xl font-semibold">
@@ -201,17 +201,17 @@ export default function AdminSettingsPage() {
           <button
             type="button"
             onClick={handleExportSubscribers}
-            className="inline-flex items-center gap-2 border border-[#F6F0E7]/25 px-4 py-2 text-xs uppercase tracking-[0.14em] hover:border-[#D6FF52]"
+            className="us-border inline-flex items-center gap-2 border px-4 py-2 text-xs uppercase tracking-[0.14em]"
           >
             <Download className="h-3.5 w-3.5" />
             Export Subscribers CSV
           </button>
         </div>
-        <div className="mt-4 max-h-56 overflow-y-auto divide-y divide-[#F6F0E7]/10 text-xs">
+        <div className="mt-4 max-h-56 divide-y divide-current/10 overflow-y-auto text-xs">
           {subscribers.map((sub) => (
             <div key={sub._id} className="flex justify-between py-2.5">
               <span>{sub.email}</span>
-              <span className="text-[#95879A]">
+              <span className="us-text-muted">
                 {sub.status} · {new Date(sub.subscribedAt).toLocaleDateString()}
               </span>
             </div>
@@ -220,17 +220,17 @@ export default function AdminSettingsPage() {
       </div>
 
       {/* Activity Log */}
-      <div className="border border-[#F6F0E7]/12 bg-[#211421] p-6">
+      <div className="us-card us-border border p-6">
         <h2 className="font-display text-xl font-semibold">Recent Activity Log</h2>
         <div className="mt-4 max-h-72 space-y-2.5 overflow-y-auto text-xs">
           {logs.map((log) => (
-            <div key={log._id} className="flex flex-wrap justify-between gap-2 border-b border-[#F6F0E7]/10 pb-2.5">
+            <div key={log._id} className="us-border flex flex-wrap justify-between gap-2 border-b pb-2.5">
               <div>
-                <span className="font-semibold text-[#D6FF52]">{log.adminName}</span>
-                <span className="mx-2 text-[#95879A]">·</span>
-                <span className="text-[#F1EBDD]">{log.details}</span>
+                <span className="us-accent-ink font-semibold">{log.adminName}</span>
+                <span className="us-text-muted mx-2">·</span>
+                <span>{log.details}</span>
               </div>
-              <span className="text-[#95879A]">{new Date(log.timestamp).toLocaleString()}</span>
+              <span className="us-text-muted">{new Date(log.timestamp).toLocaleString()}</span>
             </div>
           ))}
         </div>

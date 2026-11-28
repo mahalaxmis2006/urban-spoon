@@ -50,14 +50,14 @@ export default function AdminOverviewPage() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
+          <p className="inline-block bg-[#211421] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D6FF52]">
             Live Floor Summary
           </p>
-          <h1 className="mt-1 font-display text-3xl font-bold uppercase">Dashboard Overview</h1>
+          <h1 className="mt-2 font-display text-3xl font-bold uppercase">Dashboard Overview</h1>
         </div>
         <Link
           to="/admin/reservations"
-          className="inline-flex items-center gap-2 bg-[#D6FF52] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421]"
+          className="inline-flex items-center gap-2 bg-[#D6FF52] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.16em] text-[#211421] ring-1 ring-[#211421]/20"
         >
           Manage All Reservations
           <ArrowUpRight className="h-4 w-4" />
@@ -71,16 +71,14 @@ export default function AdminOverviewPage() {
             key={c.label}
             className={`border p-4 ${
               c.accent
-                ? 'border-[#D6FF52]/50 bg-[#2A1A2B]'
-                : 'border-[#F6F0E7]/12 bg-[#211421]'
+                ? 'border-[#211421]/30 bg-[#D6FF52]/30 text-[#211421]'
+                : 'us-card us-border'
             }`}
           >
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#95879A]">
+            <p className={`text-[10px] font-semibold uppercase tracking-[0.16em] ${c.accent ? 'text-[#211421]/75' : 'us-text-muted'}`}>
               {c.label}
             </p>
-            <p className={`mt-2 font-display text-3xl font-bold ${c.accent ? 'text-[#D6FF52]' : 'text-[#F6F0E7]'}`}>
-              {c.value}
-            </p>
+            <p className="mt-2 font-display text-3xl font-bold">{c.value}</p>
           </div>
         ))}
       </div>
@@ -88,27 +86,27 @@ export default function AdminOverviewPage() {
       {/* Charts + Today Schedule */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Weekly Demand Chart */}
-        <div className="border border-[#F6F0E7]/12 bg-[#211421] p-6 lg:col-span-6">
+        <div className="us-card us-border border p-6 lg:col-span-6">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold">Weekly Demand Distribution</h2>
-            <Link to="/admin/analytics" className="text-xs text-[#D6FF52] hover:underline">
+            <Link to="/admin/analytics" className="us-accent-ink text-xs font-semibold hover:underline">
               Full Analytics →
             </Link>
           </div>
 
-          <div className="mt-6 flex h-44 items-end gap-3 border-b border-[#F6F0E7]/12 pb-3">
+          <div className="us-border mt-6 flex h-44 items-end gap-3 border-b pb-3">
             {popularDays.map((d) => {
               const heightPct = Math.round((d.count / maxDayCount) * 100);
               return (
                 <div key={d.label} className="flex flex-1 flex-col items-center gap-2">
-                  <span className="text-[11px] font-semibold text-[#F1EBDD]">{d.count}</span>
-                  <div className="flex h-28 w-full items-end bg-[#180E18]">
+                  <span className="text-[11px] font-semibold">{d.count}</span>
+                  <div className="us-muted-box flex h-28 w-full items-end">
                     <div
-                      className="w-full bg-[#D6FF52] transition-all duration-300"
+                      className="w-full bg-[#211421] transition-all duration-300"
                       style={{ height: `${Math.max(heightPct, d.count > 0 ? 10 : 2)}%` }}
                     />
                   </div>
-                  <span className="text-[10px] uppercase tracking-[0.14em] text-[#95879A]">
+                  <span className="us-text-muted text-[10px] uppercase tracking-[0.14em]">
                     {d.label}
                   </span>
                 </div>
@@ -116,24 +114,24 @@ export default function AdminOverviewPage() {
             })}
           </div>
 
-          <div className="mt-4 flex gap-6 text-xs text-[#B8A3C9]">
+          <div className="us-text-muted mt-4 flex gap-6 text-xs">
             <span>
               Confirmation Rate:{' '}
-              <strong className="text-[#D6FF52]">{analytics?.summary?.confirmationRate ?? 0}%</strong>
+              <strong className="us-accent-ink">{analytics?.summary?.confirmationRate ?? 0}%</strong>
             </span>
             <span>
               Cancellation Rate:{' '}
-              <strong className="text-[#F6F0E7]">{analytics?.summary?.cancellationRate ?? 0}%</strong>
+              <strong>{analytics?.summary?.cancellationRate ?? 0}%</strong>
             </span>
           </div>
         </div>
 
         {/* Today's Dining Schedule */}
-        <div className="border border-[#F6F0E7]/12 bg-[#211421] p-6 lg:col-span-6">
+        <div className="us-card us-border border p-6 lg:col-span-6">
           <h2 className="font-display text-lg font-semibold">Today's Service Sheet</h2>
           <div className="mt-4 space-y-2.5">
             {(data?.todayReservations || []).length === 0 ? (
-              <p className="py-8 text-center text-xs text-[#95879A]">
+              <p className="us-text-muted py-8 text-center text-xs">
                 No active bookings scheduled for today.
               </p>
             ) : (
@@ -141,12 +139,14 @@ export default function AdminOverviewPage() {
                 <Link
                   key={r._id}
                   to={`/admin/reservations?q=${encodeURIComponent(r.referenceId)}`}
-                  className="flex flex-wrap items-center justify-between gap-2 border border-[#F6F0E7]/10 bg-[#180E18] px-4 py-3 text-xs hover:border-[#D6FF52]"
+                  className="us-muted-box us-border flex flex-wrap items-center justify-between gap-2 border px-4 py-3 text-xs hover:border-[#211421]"
                 >
                   <div>
-                    <span className="font-display text-sm font-bold text-[#D6FF52]">{r.preferredTime}</span>
-                    <span className="ml-3 font-medium text-[#F6F0E7]">{r.customerName}</span>
-                    <span className="ml-2 text-[#95879A]">({r.guestCount} guests)</span>
+                    <span className="bg-[#211421] px-2 py-0.5 font-display text-xs font-bold text-[#D6FF52]">
+                      {r.preferredTime}
+                    </span>
+                    <span className="ml-3 font-medium">{r.customerName}</span>
+                    <span className="us-text-muted ml-2">({r.guestCount} guests)</span>
                   </div>
                   <StatusBadge status={r.status} />
                 </Link>
@@ -157,12 +157,12 @@ export default function AdminOverviewPage() {
       </div>
 
       {/* Recent Inquiries Table */}
-      <div className="border border-[#F6F0E7]/12 bg-[#211421] p-6">
+      <div className="us-card us-border border p-6">
         <h2 className="font-display text-lg font-semibold">Recent Table Inquiries</h2>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#F6F0E7]/12 text-[10px] uppercase tracking-[0.18em] text-[#95879A]">
+              <tr className="us-border us-text-muted border-b text-[10px] uppercase tracking-[0.18em]">
                 <th className="py-3 pr-4">Reference</th>
                 <th className="py-3 pr-4">Guest</th>
                 <th className="py-3 pr-4">Date & Time</th>
@@ -171,16 +171,19 @@ export default function AdminOverviewPage() {
                 <th className="py-3 pr-4">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F6F0E7]/10">
+            <tbody className="divide-y divide-current/10">
               {(data?.recentInquiries || []).map((r) => (
-                <tr key={r._id} className="hover:bg-[#2A1A2B]/40">
-                  <td className="py-3.5 pr-4 font-display font-bold text-[#D6FF52]">
-                    <Link to={`/admin/reservations?q=${encodeURIComponent(r.referenceId)}`}>
+                <tr key={r._id} className="hover:bg-[#D6FF52]/10">
+                  <td className="py-3.5 pr-4 font-display font-bold">
+                    <Link
+                      to={`/admin/reservations?q=${encodeURIComponent(r.referenceId)}`}
+                      className="bg-[#211421] px-2 py-0.5 text-[#D6FF52]"
+                    >
                       {r.referenceId}
                     </Link>
                   </td>
-                  <td className="py-3.5 pr-4">{r.customerName}</td>
-                  <td className="py-3.5 pr-4 text-[#B8A3C9]">
+                  <td className="py-3.5 pr-4 font-medium">{r.customerName}</td>
+                  <td className="us-text-muted py-3.5 pr-4">
                     {r.reservationDate} · {r.preferredTime}
                   </td>
                   <td className="py-3.5 pr-4">{r.guestCount}</td>
@@ -189,7 +192,7 @@ export default function AdminOverviewPage() {
                       {(r.priorityTags || []).map((tag) => (
                         <span
                           key={tag}
-                          className="border border-[#B8A3C9]/40 px-2 py-0.5 text-[10px] text-[#B8A3C9]"
+                          className="us-border border px-2 py-0.5 text-[10px]"
                         >
                           {tag}
                         </span>

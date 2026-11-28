@@ -12,6 +12,7 @@
   --us-border: rgba(37, 23, 39, 0.16);
   --us-accent: #211421;
   --us-accent-text: #D6FF52;
+  --us-accent-ink: #211421;
 }
 
 body.theme-plum {
@@ -24,6 +25,7 @@ body.theme-plum {
   --us-border: rgba(246, 240, 231, 0.14);
   --us-accent: #D6FF52;
   --us-accent-text: #211421;
+  --us-accent-ink: #D6FF52;
 }
 
 @layer base {
@@ -84,6 +86,10 @@ body.theme-plum {
 .us-btn-primary {
   background-color: var(--us-accent);
   color: var(--us-accent-text);
+}
+
+.us-accent-ink {
+  color: var(--us-accent-ink);
 }
 
 /* Subtle analog paper & film grain */
